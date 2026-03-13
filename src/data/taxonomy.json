@@ -1,0 +1,116 @@
+{
+    "sources": [
+        {
+            "label": "Google Ads",
+            "value": "google_ads"
+        },
+        {
+            "label": "LinkedIn Ads",
+            "value": "linkedin_ads"
+        },
+        {
+            "label": "Newsletter",
+            "value": "newsletter"
+        },
+        {
+            "label": "Trade Show",
+            "value": "tradeshows"
+        }
+    ],
+    "mediums": [
+        {
+            "label": "CPC",
+            "value": "cpc"
+        },
+        {
+            "label": "Paid Social",
+            "value": "paid_social"
+        },
+        {
+            "label": "Email",
+            "value": "email"
+        },
+        {
+            "label": "Display",
+            "value": "display"
+        }
+    ],
+    "regions": [
+        {
+            "label": "Americas",
+            "value": "americas"
+        },
+        {
+            "label": "EMEA",
+            "value": "emea"
+        },
+        {
+            "label": "APAC",
+            "value": "apac"
+        }
+    ],
+    "languages": [
+        {
+            "label": "English",
+            "value": "en"
+        },
+        {
+            "label": "Spanish",
+            "value": "es"
+        },
+        {
+            "label": "German",
+            "value": "de"
+        },
+        {
+            "label": "French",
+            "value": "fr"
+        },
+        {
+            "label": "Chinese (Simplified)",
+            "value": "zh-Hans"
+        }
+    ],
+    "mcc": [
+        "not-set",
+        "IIB",
+        "IIC",
+        "ICI",
+        "IIA",
+        "MAR",
+        "DYS",
+        "IDS",
+        "IEM",
+        "III",
+        "IIM",
+        "IIP",
+        "ILS",
+        "IND-UKN",
+        "IPS",
+        "IWT",
+        "UEL",
+        "ULS",
+        "INU",
+        "IPW",
+        "IRE",
+        "MWB",
+        "MDW",
+        "MCM",
+        "MEM",
+        "MFS",
+        "MGD",
+        "MGE",
+        "MHO",
+        "MLE",
+        "MUNI-UKN",
+        "MWP",
+        "VCE",
+        "MRE",
+        "MWW",
+        "VHA",
+        "VRC",
+        "VZZ",
+        "UKN",
+        "All Values"
+    ]
+}

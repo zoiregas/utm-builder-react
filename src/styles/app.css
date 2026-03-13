@@ -1,0 +1,168 @@
+/* src/styles/app.css */
+
+@import "tailwindcss"; 
+
+
+/* Optional: define tokens with the new @theme API */
+@theme {
+  --color-brand-blue: #0b5fff;
+  --color-brand-dark: #0b2239;
+  --color-brand-muted: #29465b;
+  --color-brand-accent: #f0a64f;
+  --color-brand-panel: #cfe1f0;
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  --radius-md: 6px;
+}
+
+@utility bg-brand-panel {
+  background-color: var(--color-brand-panel);
+}
+
+@utility text-brand-dark {
+  color: var(--color-brand-dark);
+}
+
+/* Define a reusable utility for form controls */
+@utility form-control {
+  @apply text-slate-900 bg-white border border-slate-300 rounded-md
+         dark:text-slate-100 dark:bg-slate-800 dark:border-slate-600;
+}
+
+/* Example of custom utilities that support variants (hover:, md:, etc.) */
+
+
+/* Card surface */
+@utility card {
+  @apply bg-white/95 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm;
+}
+
+/* Card body block spacing */
+@utility card-body {
+  @apply p-5 space-y-4;
+}
+
+/* Card header with gray background strip */
+@utility card-header {
+  @apply flex items-center gap-3 px-5 py-3
+         bg-slate-50 dark:bg-slate-800/70
+         border-b border-slate-200 dark:border-slate-700
+         rounded-t-xl;
+}
+
+/* Section title text */
+@utility card-title {
+  @apply text-slate-800 dark:text-slate-100 text-base font-semibold;
+}
+
+/* Numbered circle badge (1, 2, 3…) */
+@utility step-badge {
+  @apply inline-flex items-center justify-center
+         size-6 rounded-full
+         bg-slate-100 dark:bg-slate-700
+         text-slate-700 dark:text-slate-100
+         text-sm font-semibold border border-slate-200 dark:border-slate-600;
+}
+
+/* Optional: subtle helper text under inputs */
+@utility help-text {
+  @apply mt-1 text-xs text-slate-500 dark:text-slate-400;
+}
+
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  width: 1200px;
+}
+
+.container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.utm-form .field {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem 0;
+}
+
+.utm-form label {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.utm-form .help {
+  font-weight: 400;
+  color: #4a5568;
+  cursor: help;
+  user-select: none;
+}
+
+.utm-form input[type='text'],
+.utm-form input[type='url'],
+.utm-form select,
+.utm-form textarea {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.utm-form textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.error {
+  color: #b00020;
+  font-size: 0.85rem;
+  margin: 0.15rem 0 0;
+}
+
+.preview {
+  margin-top: 1rem;
+}
+
+.preview-box {
+  border: 1px dashed #cbd5e0;
+  border-radius: 6px;
+  padding: 0.75rem;
+  min-height: 44px;
+  background: #f9fafb;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.actions button {
+  padding: 0.55rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e0;
+  background: #0b5fff;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.actions button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actions .secondary {
+  background: #ffffff;
+  color: #111827;
+  border-color: #cbd5e0;
+}
