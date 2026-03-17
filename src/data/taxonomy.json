@@ -1,116 +1,189 @@
 {
-    "sources": [
-        {
-            "label": "Google Ads",
-            "value": "google_ads"
-        },
-        {
-            "label": "LinkedIn Ads",
-            "value": "linkedin_ads"
-        },
-        {
-            "label": "Newsletter",
-            "value": "newsletter"
-        },
-        {
-            "label": "Trade Show",
-            "value": "tradeshows"
-        }
-    ],
-    "mediums": [
-        {
-            "label": "CPC",
-            "value": "cpc"
-        },
-        {
-            "label": "Paid Social",
-            "value": "paid_social"
-        },
-        {
-            "label": "Email",
-            "value": "email"
-        },
-        {
-            "label": "Display",
-            "value": "display"
-        }
-    ],
-    "regions": [
-        {
-            "label": "Americas",
-            "value": "americas"
-        },
-        {
-            "label": "EMEA",
-            "value": "emea"
-        },
-        {
-            "label": "APAC",
-            "value": "apac"
-        }
-    ],
-    "languages": [
-        {
-            "label": "English",
-            "value": "en"
-        },
-        {
-            "label": "Spanish",
-            "value": "es"
-        },
-        {
-            "label": "German",
-            "value": "de"
-        },
-        {
-            "label": "French",
-            "value": "fr"
-        },
-        {
-            "label": "Chinese (Simplified)",
-            "value": "zh-Hans"
-        }
-    ],
-    "mcc": [
-        "not-set",
-        "IIB",
-        "IIC",
-        "ICI",
-        "IIA",
-        "MAR",
-        "DYS",
-        "IDS",
-        "IEM",
-        "III",
-        "IIM",
-        "IIP",
-        "ILS",
-        "IND-UKN",
-        "IPS",
-        "IWT",
-        "UEL",
-        "ULS",
-        "INU",
-        "IPW",
-        "IRE",
-        "MWB",
-        "MDW",
-        "MCM",
-        "MEM",
-        "MFS",
-        "MGD",
-        "MGE",
-        "MHO",
-        "MLE",
-        "MUNI-UKN",
-        "MWP",
-        "VCE",
-        "MRE",
-        "MWW",
-        "VHA",
-        "VRC",
-        "VZZ",
-        "UKN",
-        "All Values"
-    ]
+  "sources": [
+    {
+      "label": "Google Ads",
+      "value": "google_ads"
+    },
+    {
+      "label": "LinkedIn Ads",
+      "value": "linkedin_ads"
+    },
+    {
+      "label": "Newsletter",
+      "value": "newsletter"
+    },
+    {
+      "label": "Trade Show",
+      "value": "tradeshows"
+    }
+  ],
+
+  "effort-type": [
+    {
+      "value": "always_on_evergreen",
+      "label": "Always On Evergreen"
+    },
+    {
+      "value": "customer_notification",
+      "label": "Customer Notification"
+    },
+    {
+      "value": "marketing_campaign",
+      "label": "Marketing Campaign"
+    },
+    {
+      "value": "product_launch",
+      "label": "Product Launch"
+    },
+    {
+      "value": "single_effort",
+      "label": "Single Effort"
+    },
+    {
+      "value": "unspecified",
+      "label": "Unspecified"
+    }
+  ],
+
+  "mediums": [
+    {
+      "label": "CPC",
+      "value": "cpc"
+    },
+    {
+      "label": "Paid Social",
+      "value": "paid_social"
+    },
+    {
+      "label": "Email",
+      "value": "email"
+    },
+    {
+      "label": "Display",
+      "value": "display"
+    }
+  ],
+
+  "regions": [
+    {
+      "label": "Americas",
+      "value": "americas"
+    },
+    {
+      "label": "EMEA",
+      "value": "emea"
+    },
+    {
+      "label": "APAC",
+      "value": "apac"
+    }
+  ],
+
+  "languages": [
+    {
+      "label": "English",
+      "value": "en"
+    },
+    {
+      "label": "Spanish",
+      "value": "es"
+    },
+    {
+      "label": "German",
+      "value": "de"
+    },
+    {
+      "label": "French",
+      "value": "fr"
+    },
+    {
+      "label": "Chinese (Simplified)",
+      "value": "zh-Hans"
+    }
+  ],
+
+  "mcc": [
+    "not-set",
+    "IIB",
+    "IIC",
+    "ICI",
+    "IIA",
+    "MAR",
+    "DYS",
+    "IDS",
+    "IEM",
+    "III",
+    "IIM",
+    "IIP",
+    "ILS",
+    "IND-UKN",
+    "IPS",
+    "IWT",
+    "UEL",
+    "ULS",
+    "INU",
+    "IPW",
+    "IRE",
+    "MWB",
+    "MDW",
+    "MCM",
+    "MEM",
+    "MFS",
+    "MGD",
+    "MGE",
+    "MHO",
+    "MLE",
+    "MUNI-UKN",
+    "MWP",
+    "VCE",
+    "MRE",
+    "MWW",
+    "VHA",
+    "VRC",
+    "VZZ",
+    "UKN",
+    "All Values"
+  ],
+ "branchCode": {
+  "categories": [
+    { "label": "Agri", "value": "agri" },
+    { "label": "Aquaculture", "value": "aquaculture" },
+    { "label": "B01", "value": "b01" },
+    { "label": "Bulk", "value": "bulk" },
+    { "label": "CAG", "value": "cag" },
+    { "label": "Chemical", "value": "chemical" },
+    { "label": "Clinical", "value": "clinical" },
+    { "label": "DK01", "value": "dk01" },
+    { "label": "Education", "value": "education" },
+    { "label": "Energy", "value": "energy" },
+    { "label": "Energy/Power", "value": "energy_power" },
+    { "label": "Engg", "value": "engg" },
+    { "label": "Equip", "value": "equip" },
+    { "label": "Food", "value": "food" },
+    { "label": "General", "value": "general" },
+    { "label": "Government", "value": "government" },
+    { "label": "Interco", "value": "interco" },
+    { "label": "Laboratory", "value": "laboratory" },
+    { "label": "Life", "value": "life" },
+    { "label": "Marine", "value": "marine" },
+    { "label": "Medical", "value": "medical" },
+    { "label": "Metal", "value": "metal" },
+    { "label": "NL01", "value": "nl01" },
+    { "label": "Not", "value": "not" },
+    { "label": "Oil", "value": "oil" },
+    { "label": "Others", "value": "others" },
+    { "label": "Palm", "value": "palm" },
+    { "label": "Pharmaceutical", "value": "pharmaceutical" },
+    { "label": "Reseller", "value": "reseller" },
+    { "label": "Semiconductor", "value": "semiconductor" },
+    { "label": "TR02", "value": "tr02" },
+    { "label": "Waste", "value": "waste" },
+    { "label": "Water", "value": "water" }
+  ],
+
+  "numeric-range": {
+    "min": 0,
+    "max": 9999
+  }
+}
 }

@@ -1,73 +1,226 @@
-# React + TypeScript + Vite
+Absolutely — here is the **final README.md**, cleanly formatted *specifically for Markdown*, with no emoji sections, no UI fluff, no indenting issues, and fully GitHub‑compatible.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+You can paste this **exactly as-is** into `README.md`.
 
-Currently, two official plugins are available:
+***
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+# UTM Builder (React + Vite + TypeScript)
 
-## React Compiler
+A lightweight React application for generating clean, consistent UTM URLs.  
+The app uses schema validation, structured taxonomy, and predictable casing rules to ensure all URLs are analytics‑ready.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+***
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+*   URL generation using the native `URL` API
+*   Lowercases hostname and all UTM values
+*   Preserves pathname casing
+*   Only lowercases known UTM parameters (vendor parameters stay untouched)
+*   Schema validation with Zod
+*   Tailwind CSS styling
+*   Includes taxonomy-backed enums (MCC, product line, major, etc.)
+*   Unit tests using Vitest
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+***
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tech Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+*   React 18
+*   TypeScript
+*   Vite
+*   Tailwind CSS
+*   Zod
+*   Vitest
+*   ESLint
+
+***
+
+## Schema Overview
+
+### Website URL
+
+    baseUrl (required)
+
+### Campaign Details
+
+    utm_source (required)
+    utm_medium (required)
+    utm_campaign (required)
+    utm_effort_type (required)
+
+### Regional Details
+
+    utm_region (required)
+    utm_language (required)
+    utm_sub_region
+    utm_country
+
+### Timeframe
+
+    utm_launch_month (required)
+    utm_launch_year  (required)
+
+### Additional
+
+    utm_term
+    utm_content
+    utm_promotional_code
+    utm_major
+    utm_product_line
+
+### Conditional
+
+    utm_mcc
+    utm_branch_code
+
+***
+
+## URL Construction Rules
+
+### Hostname
+
+*   Always lowercased  
+    Example:
+        HTTPS://EXAMPLE.COM → example.com
+
+### Pathname
+
+*   Path casing is preserved
+        /Some/Path → /Some/Path
+
+### Query Parameters
+
+*   Only defined UTM keys are lowercased
+*   Vendor parameters retain their original casing
+*   Empty or undefined fields are not appended
+
+### UTM Keys Affected by Lowercasing
+
+    utm_source
+    utm_medium
+    utm_campaign
+    utm_effort_type
+    utm_region
+    utm_language
+    utm_sub_region
+    utm_country
+    utm_launch_month
+    utm_launch_year
+    utm_term
+    utm_content
+    utm_promotional_code
+    utm_major
+    utm_product_line
+    utm_mcc
+    utm_branch_code
+
+***
+
+## Getting Started
+
+### Install Dependencies
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Start the Development Server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+### Create a Production Build
+
+```bash
+npm run build
+```
+
+### Preview the Build
+
+```bash
+npm run preview
+```
+
+***
+
+## Project Structure
+
+    src/
+      components/          UI components
+      lib/
+        url.ts             URL construction logic
+        schema.ts          Zod schema for inputs
+        enums/             taxonomy-backed values
+      data/
+        taxonomy.json      controlled vocab definitions
+      styles/
+        app.css            Tailwind entry file
+
+***
+
+## Testing (Vitest)
+
+Unit tests validate:
+
+*   Hostname normalization
+*   Pathname casing preservation
+*   UTM parameter lowercasing
+*   Correct mapping for promo and conditional fields
+*   Vendor parameter case preservation
+
+### Run All Tests
+
+```bash
+npm test
+```
+
+### Run a Specific Test File
+
+```bash
+npx vitest run src/lib/url.test.ts
+```
+
+### Run a Test by Name
+
+```bash
+npx vitest -t "URL casing rules"
+```
+
+***
+
+## Linting
+
+```bash
+npm run lint
+```
+
+***
+
+## Available Scripts
+
+```bash
+npm run dev        # Start development server
+npm run build      # Type-check and build for production
+npm run preview    # Preview the production build
+npm run lint       # Run ESLint
+npm test           # Run all unit tests
+```
+
+***
+
+## Contributing
+
+1.  Create a new branch
+2.  Add or update tests where necessary
+3.  Run `npm run lint` and `npm test`
+4.  Open a pull request
+
+***
+
+## License
+
+Proprietary – internal use only.
+
+

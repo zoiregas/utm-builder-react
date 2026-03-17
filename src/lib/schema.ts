@@ -1,6 +1,6 @@
 // src/lib/schema.ts
 import { z } from 'zod';
-import { urlString, safeToken, safeTokenLoose, digitsOnly } from "./validators";
+import { urlString, safeTokenLoose } from "./validators";
 import { MCC } from "./enums/mcc";
 
 export const baseSchema = z.object({
@@ -9,7 +9,7 @@ export const baseSchema = z.object({
   utm_source: safeTokenLoose,
   utm_medium: safeTokenLoose,
   utm_campaign: safeTokenLoose,
-  utm_effort_type: safeTokenLoose,
+utm_effort_type: safeTokenLoose.min(1, "Select effort type"),
 
   // Selects that return token values
   utm_region: z.string().min(1, "Select a region"),
@@ -17,19 +17,28 @@ export const baseSchema = z.object({
   utm_sub_region: z.string().optional().or(z.literal("")),
   utm_country: z.string().optional().or(z.literal("")),
 
-   // Date-derived fields (strings but normalized elsewhere)
+  // Date-derived fields (strings but normalized elsewhere)
   utm_launch_month: z.string().min(1, "Select launch month"),
   utm_launch_year: z.string().min(4, "Select launch year"),
 
-   // Looser fields (free text ok)
+  // Looser fields (free text ok)
   utm_term: z.string().optional(),
   utm_content: z.string().optional(),
   utm_promotional_code: z.string().optional().or(z.literal("")),
   utm_major: z.string().optional().or(z.literal("")),
   utm_product_line: z.string().optional().or(z.literal("")),
   utm_mcc: MCC.optional().or(z.literal("")),
-  utm_intent: z.string().optional().or(z.literal("")),
-  utm_branch_code: z.string().optional().or(z.literal(""))
+
+  
+utm_branch_code: z
+  .union([
+    z.literal(""),       // select empty option allowed
+    z.string().regex(/^[A-Za-z0-9_]+$/)
+  ])
+  .optional(),
+
+
+
 });
 
 // 4) Conditional rule without ZodIssueCode enum
