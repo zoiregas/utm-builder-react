@@ -1,7 +1,7 @@
-// branchCodesAsync.ts
-// Async expansion of 0–9999 numeric branch codes + text categories.
+// src/lib/enums/branchCodesAsync.ts
+// Pure taxonomy: label-based branch code categories.
 
-// Text categories (your Option C)
+// Text categories used for Category mode in the Branch Code union schema.
 export const BRANCH_CODE_CATEGORIES = [
   { label: "Agri", value: "agri" },
   { label: "Aquaculture", value: "aquaculture" },
@@ -38,34 +38,5 @@ export const BRANCH_CODE_CATEGORIES = [
   { label: "Water", value: "water" }
 ];
 
-// Async expansion of the numeric branch code range
-export async function generateNumericBranchCodesAsync(
-  min = 0,
-  max = 9999,
-  batchSize = 500
-): Promise<{ label: string; value: string }[]> {
-  const results: { label: string; value: string }[] = [];
-
-  for (let i = min; i <= max; i += batchSize) {
-    const end = Math.min(i + batchSize - 1, max);
-
-    // Create this batch
-    for (let n = i; n <= end; n++) {
-      results.push({
-        label: String(n),
-        value: String(n)
-      });
-    }
-
-    // Yield control to the event loop (prevents UI freeze)
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  }
-
-  return results;
-}
-
-// Full async branch code provider
-export async function getBranchCodesAsync() {
-  const numericCodes = await generateNumericBranchCodesAsync(0, 9999);
-  return [...BRANCH_CODE_CATEGORIES, ...numericCodes];
-}
+// ✅ NEW: extract literal values for Zod + Select UI
+export const BRANCH_CATEGORY_VALUES = BRANCH_CODE_CATEGORIES.map(c => c.value);

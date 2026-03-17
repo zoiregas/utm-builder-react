@@ -2,6 +2,27 @@
 import type { FormValues } from './schema';
 
 
+function resolveBranchCode(
+  union: FormValues["utm_branch_code"]
+): string | undefined {
+  if (!union) return undefined;
+
+  if (union.mode === "category") {
+    if (!union.category) return undefined;
+    return union.category;
+  }
+
+  if (union.mode === "number") {
+    // ✅ Ignore unfilled numeric mode (NaN)
+    if (typeof union.numericCode !== "number" || Number.isNaN(union.numericCode)) {
+      return undefined;
+    }
+    return String(union.numericCode);
+  }
+
+  return undefined;
+}
+
 
 function normalizeBaseUrl(raw: string): string {
   // Normalize common HTML-escaped ampersands that appear when users paste URLs from CMS/HTML.
@@ -58,7 +79,7 @@ export function buildUtmUrl(values: FormValues): string {
 
   
   set('utm_mcc', values.utm_mcc);
-  set('utm_branch_code', values.utm_branch_code);
+  set('utm_branch_code', resolveBranchCode(values.utm_branch_code));
 
   return url.toString();
 }

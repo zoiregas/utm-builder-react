@@ -4,30 +4,27 @@ import { useState, useEffect, forwardRef, useImperativeHandle } from "react";
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import toast, { Toaster } from 'react-hot-toast';
-import { schema, type FormValues } from '../../lib/schema';
+import { schema, type FormValues, type BranchCodeUnion } from '../../lib/schema';
 import { buildUtmUrl } from '../../lib/url';
 import taxonomy from '../../data/taxonomy.json';
 import { MCC_VALUES } from '../../lib/enums/mcc';
 import { GeneratedUrlCard } from './GeneratedUrlCard';
-import { getBranchCodesAsync } from "../../lib/branchCodesAsync";
+// import { BranchCodeCombobox } from "../BranchCodeCombobox";
+import { BranchCodeField } from "@/components/UTMForm/BranchCodeField";
+import { BRANCH_CODE_CATEGORIES } from "@/lib/enums/branchCodesAsync";
 
 
 export type UTMFormHandle = { reset: () => void };
 
 const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
-  const [branchCodes, setBranchCodes] = useState<{ label: string; value: string }[]>([]);
-
-  useEffect(() => {
-    getBranchCodesAsync().then(setBranchCodes);
-  }, []);
 
   // 1) Build the full methods object, then destructure what you need
   const methods = useForm<FormValues>({
     resolver: zodResolver(schema),
     mode: 'onChange',
 
-  reValidateMode: "onChange",   // ✅ THIS LINE FIXES YOUR BUG
-shouldUseNativeValidation: false,
+    reValidateMode: "onChange",
+    shouldUseNativeValidation: false,
     criteriaMode: "all",      // <-- ✅ show all errors per field
     shouldFocusError: true,
     shouldUnregister: true,
@@ -59,7 +56,8 @@ shouldUseNativeValidation: false,
     },
   });
 
-  // ✅ Force component re-render whenever any field changes
+  // ✅ Force component re-render whenever any field changes. 
+  // Once the branch code is correctly implemented, you can safely remove this entire block.
   const [_, forceRerender] = useState({});
 
   useEffect(() => {
@@ -106,31 +104,31 @@ shouldUseNativeValidation: false,
   };
 
   // 3) Live form values
-  
-const watched = methods.watch([
-  "baseUrl",
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_effort_type",
-  "utm_region",
-  "utm_language",
-  "utm_launch_month",
-  "utm_launch_year",
-]);
+
+  // const watched = methods.watch([
+  //   "baseUrl",
+  //   "utm_source",
+  //   "utm_medium",
+  //   "utm_campaign",
+  //   "utm_effort_type",
+  //   "utm_region",
+  //   "utm_language",
+  //   "utm_launch_month",
+  //   "utm_launch_year",
+  // ]);
 
 
   // 4) Build preview URL only when schema passes
 
-  
-// ✅ ZOD-FIRST VALIDATION: Source of truth
-const parsed = schema.safeParse(methods.getValues());
 
-const utmUrl = parsed.success
-  ? buildUtmUrl(parsed.data)
-  : "";
+  // ✅ ZOD-FIRST VALIDATION: Source of truth - alternative to RHF's valid/inValid state, which can become stale
+  const parsed = schema.safeParse(methods.getValues());
 
-const isFormValid = parsed.success;
+  const utmUrl = parsed.success
+    ? buildUtmUrl(parsed.data)
+    : "";
+
+  const isFormValid = parsed.success;
 
   const onCopy = async () => {
     if (!utmUrl) return;
@@ -525,33 +523,14 @@ const isFormValid = parsed.success;
                     </select>
                   </div>
                 </div>
-                {/* BRANCH CODE */}
+               
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="field">
-                    <label htmlFor="branch_code">
-                      Branch Code (optional) <span className="help" title="Branch Code">ⓘ</span>
-                    </label>
-
-                    <select
-                      id="branch_code"
-                      {...methods.register("utm_branch_code",
-                        {
-                          setValueAs: v => v === "" ? undefined : v
-                        }
-                      )}
-                      className="form-control"
-                      defaultValue=""
-                    >
-                      <option value="">Select Branch Code</option>
-
-                      {branchCodes.map((code) => (
-                        <option key={code.value} value={code.value}>
-                          {code.label}
-                        </option>
-                      ))}
-                    </select>
-
-                  </div>
+                  {/* ✅ Branch Code Type */}
+<div className="field">
+  <label className="font-medium">Branch Code (optional)</label>
+<BranchCodeField />
+  
+</div>
 
                   <div className="field">
 
