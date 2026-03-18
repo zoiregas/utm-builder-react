@@ -5,15 +5,14 @@ import { z } from "zod";
 export const safeToken = z
   .string()
   .min(1, "Required")
-  .max(64, "Too long")
+  .max(64, "Must be 64 characters or fewer")
   .regex(/^[a-z0-9_-]+$/, "Use lowercase letters, numbers, hyphen or underscore");
 
 // More permissive token (allows a-zA-Z)
 export const safeTokenLoose = z
   .string()
   .min(1, "Required")
-  .max(64, "Too long")
-  .regex(/^[A-Za-z0-9_-]+$/, "Use letters, numbers, hyphen or underscore");
+  .regex(/^[A-Za-z0-9_+-]+$/, "Use letters, numbers, hyphen, plus sign or underscore");
 
 // Digits-only string (IDs, branch codes)
 export const digitsOnly = z

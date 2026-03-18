@@ -1,18 +1,16 @@
 
 // src/components/UTMForm/UTMForm.tsx
-import { useState, useEffect, forwardRef, useImperativeHandle } from "react";
+import { useEffect, forwardRef, useImperativeHandle } from "react";
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import toast, { Toaster } from 'react-hot-toast';
-import { schema, type FormValues, type BranchCodeUnion } from '../../lib/schema';
+import { schema, type FormValues } from '../../lib/schema';
 import { buildUtmUrl } from '../../lib/url';
 import taxonomy from '../../data/taxonomy.json';
 import { MCC_VALUES } from '../../lib/enums/mcc';
 import { GeneratedUrlCard } from './GeneratedUrlCard';
-// import { BranchCodeCombobox } from "../BranchCodeCombobox";
 import { BranchCodeField } from "@/components/UTMForm/BranchCodeField";
-import { BRANCH_CODE_CATEGORIES } from "@/lib/enums/branchCodesAsync";
-
+import { FormLabelWithHelp } from "./FormLabelWithHelp";
 
 export type UTMFormHandle = { reset: () => void };
 
@@ -22,16 +20,13 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
   const methods = useForm<FormValues>({
     resolver: zodResolver(schema),
     mode: 'onChange',
-
     reValidateMode: "onChange",
     shouldUseNativeValidation: false,
     criteriaMode: "all",      // <-- ✅ show all errors per field
     shouldFocusError: true,
     shouldUnregister: true,
-
     defaultValues: {
       baseUrl: 'https://example.com/landing',
-
       utm_source: undefined,
       utm_medium: undefined,
       utm_campaign: undefined,
@@ -52,20 +47,19 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
       utm_mcc: undefined,
       utm_branch_code: undefined,
 
-
     },
   });
 
   // ✅ Force component re-render whenever any field changes. 
   // Once the branch code is correctly implemented, you can safely remove this entire block.
-  const [_, forceRerender] = useState({});
+  // const [_, forceRerender] = useState({});
 
-  useEffect(() => {
-    const subscription = methods.watch(() => {
-      forceRerender({});
-    });
-    return () => subscription.unsubscribe();
-  }, [methods]);
+  // useEffect(() => {
+  //   const subscription = methods.watch(() => {
+  //     forceRerender({});
+  //   });
+  //   return () => subscription.unsubscribe();
+  // }, [methods]);
 
 
   // ✅ Diagnostic reactive logging – this WILL show live values
@@ -93,6 +87,7 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
     sources: SOURCES,
     ["effort-type"]: EFFORT,
     mediums: MEDIUMS,
+    sub_region: SUBREGIONS,
     regions: REGIONS,
     languages: LANGUAGES,
   } = taxonomy as {
@@ -101,24 +96,11 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
     regions: { label: string; value: string }[];
     languages: { label: string; value: string }[];
     ["effort-type"]: { label: string; value: string }[];
+    ["sub_region"]: { label: string; value: string }[];
   };
 
-  // 3) Live form values
 
-  // const watched = methods.watch([
-  //   "baseUrl",
-  //   "utm_source",
-  //   "utm_medium",
-  //   "utm_campaign",
-  //   "utm_effort_type",
-  //   "utm_region",
-  //   "utm_language",
-  //   "utm_launch_month",
-  //   "utm_launch_year",
-  // ]);
-
-
-  // 4) Build preview URL only when schema passes
+  // 3) Build preview URL only when schema passes
 
 
   // ✅ ZOD-FIRST VALIDATION: Source of truth - alternative to RHF's valid/inValid state, which can become stale
@@ -179,15 +161,13 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
               </header>
               <div className="card-body">
                 <div className="field">
-                  <label htmlFor="baseUrl">
-                    Base URL
-                    <span
-                      className="help"
-                      title="The page you’re tagging, e.g., https://example.com/page"
-                    >
-                      {' '}ⓘ
-                    </span>
-                  </label>
+                  <FormLabelWithHelp
+                    htmlFor="baseUrl"
+                    label="Base URL"
+                    help="The page you’re tagging, e.g., https://example.com/page"
+                    required
+                  />
+
                   <input
                     id="baseUrl"
                     type="url"
@@ -209,33 +189,46 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
               </header>
               <div className="card-body">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                  {/* Source */}
                   <div className="field">
-                    <label htmlFor="source">
-                      Source{' '}
-                      <span className="help" title="Traffic source (e.g., google, newsletter)">
-                        {' '}ⓘ
-                      </span>
-                    </label>
-                    <select id="source" {...register('utm_source')} className="form-control">
-                      <option value="">Select source…</option>
-                      {SOURCES.map((s) => (
-                        <option key={s.value} value={s.value}>
-                          {s.label}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.utm_source && (
+                    <FormLabelWithHelp
+                      htmlFor="source"
+                      label="Source"
+                      help="Traffic source (e.g., google, newsletter)"
+                      required
+                    />
+ <input
+                      id="source"
+                      type="text"
+                      placeholder="spring_launch"
+                      {...register("utm_source", {
+                        required: "Value required",
+                        pattern: {
+                          value: /^[A-Za-z0-9_+-]+$/,
+                          message: "Only letters, numbers, hyphens or underscores are allowed",
+                        },
+
+                      })}
+                      onInput={(e) => {
+                        // ✅ This sanitizes pasted or typed input
+                        e.currentTarget.value = e.currentTarget.value.replace(/[^A-Za-z0-9_+-]/g, "");
+                      }}
+                    />
+
+                     {errors.utm_source && (
                       <p className="error">{errors.utm_source.message}</p>
                     )}
                   </div>
-
+                  {/* Medium */}
                   <div className="field">
-                    <label htmlFor="medium">
-                      Medium{' '}
-                      <span className="help" title="Marketing medium (e.g., cpc, email, paid_social)">
-                        {' '}ⓘ
-                      </span>
-                    </label>
+                    <FormLabelWithHelp
+                      htmlFor="medium"
+                      label="Medium"
+                      help="Marketing medium (e.g., cpc, email, paid_social)"
+                      required
+                    />
+
                     <select id="medium" {...register('utm_medium')} className="form-control">
                       <option value="">Select a medium…</option>
                       {MEDIUMS.map((m) => (
@@ -249,33 +242,51 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                     )}
                   </div>
                 </div>
-
+                {/* Campaign + Effort */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="field">
-                    <label htmlFor="campaign">
-                      Campaign Name{' '}
-                      <span className="help" title="Letters/numbers/-/_ only">
-                        {' '}ⓘ
-                      </span>
-                    </label>
+
+
+                    <FormLabelWithHelp
+                      htmlFor="campaign"
+                      label="Campaign Name"
+                      help="Letters/numbers/-/_ only"
+                      required
+                    />
+
+
                     <input
-                      id="campaign"
+                      id="utm_campaign"
                       type="text"
                       placeholder="spring_launch"
-                      {...register('utm_campaign')}
+                      {...register("utm_campaign", {
+                        required: "Campaign name is required",
+                        pattern: {
+                          value: /^[A-Za-z0-9_+-]+$/,
+                          message: "Only letters, numbers, hyphens, plus signs or underscores are allowed",
+                        },
+
+                      })}
+                      onInput={(e) => {
+                        // ✅ This sanitizes pasted or typed input
+                        e.currentTarget.value = e.currentTarget.value.replace(/[^A-Za-z0-9_+-]/g, "");
+                      }}
                     />
+
                     {errors.utm_campaign && (
                       <p className="error">{errors.utm_campaign.message}</p>
                     )}
                   </div>
 
                   <div className="field">
-                    <label htmlFor="effort">
-                      Effort Type{' '}
-                      <span className="help" title="Required">
-                        ⓘ
-                      </span>
-                    </label>
+
+                    <FormLabelWithHelp
+                      htmlFor="effort"
+                      label="Effort Type"
+                      help="Required field"
+                      required
+                    />
+
                     <select id="effort" {...register('utm_effort_type',
                       {
                         setValueAs: v => (typeof v === "string" ? v.trim() : v)
@@ -307,9 +318,14 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
               <div className="card-body">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="field">
-                    <label htmlFor="region">
-                      Region <span className="help" title="High-level region selection">ⓘ</span>
-                    </label>
+
+                    <FormLabelWithHelp
+                      htmlFor="region"
+                      label="Region"
+                      help="High-level region selection"
+                      required
+                    />
+
                     <select id="region" {...register('utm_region')} className="form-control">
                       <option value="">Select a region…</option>
                       {REGIONS.map((r) => (
@@ -326,9 +342,14 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                   </div>
 
                   <div className="field">
-                    <label htmlFor="language">
-                      Language <span className="help" title="Content language">ⓘ</span>
-                    </label>
+
+                    <FormLabelWithHelp
+                      htmlFor="language"
+                      label="Language"
+                      help="Content language"
+                      required
+                    />
+
                     <select id="language" {...register('utm_language')} className="form-control">
                       <option value="">Select a language…</option>
                       {LANGUAGES.map((l) => (
@@ -345,22 +366,25 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                   </div>
                 </div>
 
+                {/* Subregion + Country */}
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="field">
-                    <label htmlFor="subregion">
-                      Sub‑region (optional){' '}
-                      <span className="help" title="State/province/area as needed">ⓘ</span>
-                    </label>
-                    <input
-                      id="subregion"
-                      type="text"
-                      placeholder="e.g., North America / DACH / ANZ"
-                      {...register('utm_sub_region',
-                        {
-                          setValueAs: v => v === "" ? undefined : v
-                        }
-                      )}
+
+                    <FormLabelWithHelp
+                      htmlFor="subregion"
+                      label="Sub-region (optional)"
+                      help="State/province/area"
                     />
+ <select id="subregion" {...register('utm_sub_region')} className="form-control">
+                      <option value="">Select a sub region…</option>
+                      {SUBREGIONS.map((l) => (
+                        <option key={l.value} value={l.value}>
+                          {l.label}
+                        </option>
+                      ))}
+                    </select>
+                   
                     {errors['utm_sub_region' as keyof FormValues] && (
                       <p className="error">
                         {String(errors['utm_sub_region' as keyof FormValues]?.message ?? '')}
@@ -369,10 +393,13 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                   </div>
 
                   <div className="field">
-                    <label htmlFor="country">
-                      Country (optional){' '}
-                      <span className="help" title="Optional specific country">ⓘ</span>
-                    </label>
+
+                    <FormLabelWithHelp
+                      htmlFor="country"
+                      label="Country (optional)"
+                      help="Specific country code"
+                    />
+
                     <input
                       id="country"
                       type="text"
@@ -402,7 +429,13 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
 
               <div className="card-body space-y-4">
                 <div className="field">
-                  <label htmlFor="launch_date">Launch Date</label>
+
+                  <FormLabelWithHelp
+                    htmlFor="launch_date"
+                    label="Launch Date"
+                    required
+                  />
+
                   <input
                     id="launch_date"
                     type="date"
@@ -438,77 +471,150 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
               <div className="card-body">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="field">
-                    <label htmlFor="term">
-                      Term (optional)
-                      <span className="help" title="Allowed: letters/numbers/-/_"> {' '}ⓘ</span>
-                    </label>
-                    <input {...register('utm_term',
-                      {
-                        setValueAs: v => v === "" ? undefined : v
-                      }
-                    )} />
+
+                    <FormLabelWithHelp
+                      htmlFor="term"
+                      label="Term (optional)"
+                      help="Allowed: letters/numbers/-/_"
+                    />
+
+                    <input
+                      id="term"
+                      type="text"
+                      placeholder="keyword_or_slug"
+                      {...register("utm_term", {
+                        setValueAs: v => v === "" ? undefined : v,
+
+                        // ✅ instant validation inside RHF
+                        pattern: {
+                          value: /^[A-Za-z0-9_+-]+$/,
+                          message: "Only letters, numbers, hyphens, and underscores allowed",
+                        },
+
+                        maxLength: {
+                          value: 64,
+                          message: "Must be 64 characters or fewer",
+                        },
+                      })}
+
+                      // ✅ live sanitization (blocks spaces, punctuation, CSS, emojis, etc.)
+                      onInput={(e) => {
+                        e.currentTarget.value = e.currentTarget.value.replace(/[^A-Za-z0-9_+-]/g, "");
+                      }}
+                    />
                     {errors.utm_term && <p className="error">{errors.utm_term.message}</p>}
                   </div>
                   {/* CONTENT */}
                   <div className="field">
-                    <label htmlFor="content">
-                      Content (optional)
-                      <span className="help" title="Required for Email; e.g., variation, placement, or creative code. Allowed: letters/numbers/-/_">
-                        {' '}ⓘ
-                      </span>
-                    </label>
+
+                    <FormLabelWithHelp
+                      htmlFor="content"
+                      label="Content (optional)"
+                      help="Required for email; allowed: letters/numbers/-/_"
+                    />
+
                     <input id="content" type="text" placeholder="variant_a" {...register('utm_content',
                       {
-                        setValueAs: v => v === "" ? undefined : v
-                      }
-                    )} />
+                        setValueAs: v => v === "" ? undefined : v,
+                        pattern: {
+                          value: /^[A-Za-z0-9_+-]+$/,
+                          message: "Only letters, numbers, hyphens or underscores allowed",
+                        },
+                      })}
+                      onInput={(e) => {
+                        e.currentTarget.value =
+                          e.currentTarget.value.replace(/[^A-Za-z0-9_+-]/g, "");
+                      }} />
                     {errors.utm_content && <p className="error">{errors.utm_content.message}</p>}
                   </div>
                 </div>
                 {/* PROMOTIONAL */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="field">
-                    <label htmlFor="promotional_code">
-                      Promotional Code (optional) <span className="help" title="Promo code">ⓘ</span>
-                    </label>
+
+                    <FormLabelWithHelp
+                      htmlFor="promotional_code"
+                      label="Promotional Code (optional)"
+                      help="Promo code"
+                    />
+
                     <input id="promotional_code" type="text" placeholder="variant_a" {...register('utm_promotional_code',
                       {
-                        setValueAs: v => v === "" ? undefined : v
-                      }
-                    )} />
+                        setValueAs: v => v === "" ? undefined : v,
+                        pattern: {
+                          value: /^[A-Za-z0-9_+-]+$/,
+                          message: "Only letters, numbers, hyphens or underscores allowed",
+                        },
+                      })}
+                      onInput={(e) => {
+                        e.currentTarget.value =
+                          e.currentTarget.value.replace(/[^A-Za-z0-9_+-]/g, "");
+                      }} />
                     {errors.utm_promotional_code && <p className="error">{errors.utm_promotional_code.message}</p>}
                   </div>
                   {/* PRODUCT MAJOR */}
                   <div className="field">
-                    <label htmlFor="major">
-                      Product Major (optional) <span className="help" title="Product major">ⓘ</span>
-                    </label>
+
+                    <FormLabelWithHelp
+                      htmlFor="major"
+                      label="Product Major (optional)"
+                      help="Product major"
+                    />
+
                     <input id="major" type="text" placeholder="e.g., asdf" {...register('utm_major',
                       {
-                        setValueAs: v => v === "" ? undefined : v
-                      }
-                    )} />
+
+                        setValueAs: v => v === "" ? undefined : v,
+                        pattern: {
+                          value: /^[A-Za-z0-9_+-]+$/,
+                          message: "Only letters, numbers, hyphens or underscores allowed",
+                        },
+                      })}
+                      onInput={(e) => {
+                        e.currentTarget.value =
+                          e.currentTarget.value.replace(/[^A-Za-z0-9_+-]/g, "");
+                      }} />
                     {errors.utm_major && <p className="error">{errors.utm_major.message}</p>}
                   </div>
                 </div>
                 {/* PRODUCT LINE */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="field">
-                    <label htmlFor="product_line">
-                      Product Line (optional) <span className="help" title="Product line">ⓘ</span>
-                    </label>
-                    <input id="product_line" type="text" placeholder="variant_a" {...register('utm_product_line',
-                      {
-                        setValueAs: v => v === "" ? undefined : v
-                      }
-                    )} />
+
+                    <FormLabelWithHelp
+                      htmlFor="product_line"
+                      label="Product Line (optional)"
+                      help="Product line"
+                    />
+
+
+
+                    <input id="product_line" type="text" placeholder="variant_a" {...register('utm_product_line', {
+
+                      setValueAs: v => v === "" ? undefined : v,
+                      pattern: {
+                        value: /^[A-Za-z0-9_+-]+$/,
+                        message: "Only letters, numbers, hyphens or underscores allowed",
+                      },
+                    })}
+
+                      onInput={(e) => {
+                        e.currentTarget.value =
+                          e.currentTarget.value.replace(/[^A-Za-z0-9_+-]/g, "");
+                      }}
+
+                    />
                     {errors.utm_product_line && <p className="error">{errors.utm_product_line.message}</p>}
                   </div>
                   {/* MCC */}
                   <div className="field">
-                    <label htmlFor="mcc">
-                      MCC (optional) <span className="help" title="Custom code list">ⓘ</span>
-                    </label>
+
+                    <FormLabelWithHelp
+                      htmlFor="mcc"
+                      label="MCC (optional)"
+                      help="Custom MCC codes"
+                    />
+
                     <select id="mcc" {...register('utm_mcc',
                       {
                         setValueAs: v => v === "" ? undefined : v
@@ -523,14 +629,20 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                     </select>
                   </div>
                 </div>
-               
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* ✅ Branch Code Type */}
-<div className="field">
-  <label className="font-medium">Branch Code (optional)</label>
-<BranchCodeField />
-  
-</div>
+                  <div className="field">
+
+                    <FormLabelWithHelp
+                      htmlFor="utm_branch_code"
+                      label="Branch Code (optional)"
+                      help="Select category or numeric branch code"
+                    />
+
+                    <BranchCodeField />
+
+                  </div>
 
                   <div className="field">
 

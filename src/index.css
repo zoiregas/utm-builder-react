@@ -1,4 +1,8 @@
-/* src/index.css */
+/* src/index.css  <-- GLOBAL STYLESHEET 
+✅ Loads once
+✅ Applies to all pages, all components
+✅ Works for both plain <label> and shadcn <FormLabel>
+*/
 
 @import "tailwindcss";
 
@@ -7,6 +11,9 @@
 @import "shadcn/tailwind.css";
 
 @import "@fontsource-variable/geist";
+
+/* Global rule: automatically add red asterisk to required fields */
+
 
 @custom-variant dark (&:is(.dark *));
 @layer base {

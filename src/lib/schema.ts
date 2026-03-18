@@ -1,4 +1,4 @@
-// src/lib/schema.ts -- this is the VALIDATION LAYER ZOD
+// src/lib/schema.ts -- this is the VALIDATION LAYER for ZOD
 import { z } from 'zod';
 import { urlString, safeTokenLoose } from "./validators";
 import { MCC } from "./enums/mcc";
@@ -55,28 +55,59 @@ export const BranchCodeUnionSchema = z.union([
 // -------------------------
 export const baseSchema = z.object({
   baseUrl: urlString,
-  utm_source: safeTokenLoose,
+  utm_source: safeTokenLoose.max(32, "Must be 32 characters or fewer"),
   utm_medium: safeTokenLoose,
-  utm_campaign: safeTokenLoose,
+  utm_campaign: safeTokenLoose.max(64, "Must be 64 characters or fewer"),
   utm_effort_type: safeTokenLoose.min(1, "Select effort type"),
 
   // ✅ SELECTS
   utm_region: z.string().min(1, "Select a region"),
   utm_language: z.string().min(1, "Select a language"),
-  utm_sub_region: z.string().optional().or(z.literal("")),
+  utm_sub_region: z.string().regex(/^[A-Za-z0-9_+\-]*$/, "Invalid characters").optional().or(z.literal("")),
   utm_country: z.string().optional().or(z.literal("")),
 
   // ✅ DATES
   utm_launch_month: z.string().min(1, "Select launch month"),
   utm_launch_year: z.string().min(4, "Select launch year"),
 
-  // ✅ FREE FIELDS
-  utm_term: z.string().optional(),
-  utm_content: z.string().optional(),
-  utm_promotional_code: z.string().optional().or(z.literal("")),
-  utm_major: z.string().optional().or(z.literal("")),
-  utm_product_line: z.string().optional().or(z.literal("")),
-  utm_mcc: MCC.optional().or(z.literal("")),
+  // ✅ FREE FIELDS (minimal change, safe for existing tests)
+
+utm_term: z
+  .string()
+  .max(64, "Must be 64 characters or fewer")
+  .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
+  .optional()
+  .or(z.literal("")),
+
+utm_content: z
+  .string()
+  .max(64, "Must be 64 characters or fewer")
+  .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
+  .optional()
+  .or(z.literal("")),
+
+utm_promotional_code: z
+  .string()
+  .max(32, "Must be 32 characters or fewer")
+  .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
+  .optional()
+  .or(z.literal("")),
+
+utm_major: z
+  .string()
+  .max(32, "Must be 32 characters or fewer")
+  .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
+  .optional()
+  .or(z.literal("")),
+
+utm_product_line: z
+  .string()
+  .max(32, "Must be 32 characters or fewer")
+  .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, Plus signs or underscores allowed")
+  .optional()
+  .or(z.literal("")),
+
+utm_mcc: MCC.optional().or(z.literal("")),
 
   // ✅ ✅ ✅ FINAL CORRECT VERSION
   utm_branch_code: BranchCodeUnionSchema.optional(),
