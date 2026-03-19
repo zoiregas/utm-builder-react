@@ -95,20 +95,20 @@
   { "label": "Australasia",         "value": "australasia" },
   { "label": "Brazil",              "value": "brazil" },
   { "label": "Caribbean",           "value": "caribbean" },
-  { "label": "Central America",     "value": "central+america" },
+  { "label": "Central America",     "value": "central_america" },
   { "label": "China",               "value": "china" },
   { "label": "Europe",              "value": "europe" },
   { "label": "India",               "value": "india" },
   { "label": "Japan",               "value": "japan" },
   { "label": "Korea",               "value": "korea" },
-  { "label": "Latin America",       "value": "latin+america" },
+  { "label": "Latin America",       "value": "latin_america" },
   { "label": "MENA",                "value": "mena" },
   { "label": "Mexico",              "value": "mexico" },
-  { "label": "North ASEAN",         "value": "north+asean" },
-  { "label": "North America",       "value": "north+america" },
-  { "label": "Other Latin America", "value": "other+latin+america" },
-  { "label": "South ASEAN",         "value": "south+asean" },
-  { "label": "Southern Cone",       "value": "southern+cone" }
+  { "label": "North ASEAN",         "value": "north_asean" },
+  { "label": "North America",       "value": "north_america" },
+  { "label": "Other Latin America", "value": "other_latin_america" },
+  { "label": "South ASEAN",         "value": "south_asean" },
+  { "label": "Southern Cone",       "value": "southern_cone" }
 ],
 
  "languages": [

@@ -1,6 +1,6 @@
 
 // src/components/UTMForm/UTMForm.tsx
-import { useEffect, forwardRef, useImperativeHandle } from "react";
+import { useEffect, forwardRef, useImperativeHandle, useState } from "react";
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import toast, { Toaster } from 'react-hot-toast';
@@ -11,12 +11,51 @@ import { MCC_VALUES } from '../../lib/enums/mcc';
 import { GeneratedUrlCard } from './GeneratedUrlCard';
 import { BranchCodeField } from "@/components/UTMForm/BranchCodeField";
 import { FormLabelWithHelp } from "./FormLabelWithHelp";
+import { getCountriesForSubRegion } from "@/lib/getCountriesForSubRegion";
 
 export type UTMFormHandle = { reset: () => void };
 
 const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
+    // ✅ 1. Local component state (must be first)
+  const [subRegion, setSubRegion] = useState<string | null>(null);
+  const [country, setCountry] = useState<string | null>(null);
+  const [countryOptions, setCountryOptions] = useState<string[]>(["All Countries"]);
 
-  // 1) Build the full methods object, then destructure what you need
+   // ✅ 2. Handlers (must use stable state ^ above ^)
+  // ✅ When sub-region changes
+  async function handleSubRegionChange(value: string | null) {
+    console.log("🔥 handleSubRegionChange fired with:", value);
+    setSubRegion(value);
+
+    if (!value) {
+      // Rule 6: Clearing sub-region resets country + default list
+      setCountry(null);
+      setCountryOptions(["All Countries"]);
+      setValue("utm_country", undefined);
+      return;
+    }
+
+    // Rule 1 + 3: Load countries for selected sub-region (from CSV)
+    const list = await getCountriesForSubRegion(value);
+    console.log("✅ Countries loaded:", list);
+    setCountryOptions(list);
+
+    // If current selected country not in the list, clear it
+    if (!list.includes(country || "")) {
+      setCountry(null);
+      setValue("utm_country", undefined);
+    }
+  }
+
+  // ✅ When country changes
+  function handleCountryChange(value: string | null) {
+    setCountry(value);
+    setValue("utm_country", value ?? undefined);
+    // Rule 5: Do NOT change sub-region
+  }
+ 
+  // ✅ 3. React Hook Form setup
+  // 1) Build the full methods object, then destructure what you need (react-hook-form definitions)
   const methods = useForm<FormValues>({
     resolver: zodResolver(schema),
     mode: 'onChange',
@@ -82,6 +121,9 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
     formState: { errors },
   } = methods;
 
+
+  
+
   // 2) JSON options
   const {
     sources: SOURCES,
@@ -100,10 +142,10 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
   };
 
 
-  // 3) Build preview URL only when schema passes
 
-
-  // ✅ ZOD-FIRST VALIDATION: Source of truth - alternative to RHF's valid/inValid state, which can become stale
+// ✅ 4. Zod safeParse 
+  // ZOD-FIRST VALIDATION: Source of truth - alternative to RHF's valid/inValid state, which can become stale
+  // Build preview URL only when schema passes
   const parsed = schema.safeParse(methods.getValues());
 
   const utmUrl = parsed.success
@@ -138,7 +180,7 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
     if (utmUrl) toast.success('Valid link prepared');
   };
 
-
+  // ✅ 5. JSX return
   return (
     <div className="utm-form px-2 sm:px-4">
 
@@ -198,7 +240,7 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                       help="Traffic source (e.g., google, newsletter)"
                       required
                     />
- <input
+                    <input
                       id="source"
                       type="text"
                       placeholder="spring_launch"
@@ -216,7 +258,7 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                       }}
                     />
 
-                     {errors.utm_source && (
+                    {errors.utm_source && (
                       <p className="error">{errors.utm_source.message}</p>
                     )}
                   </div>
@@ -376,7 +418,24 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                       label="Sub-region (optional)"
                       help="State/province/area"
                     />
- <select id="subregion" {...register('utm_sub_region')} className="form-control">
+                    {/* <select id="subregion" {...register('utm_sub_region')} className="form-control">
+                      <option value="">Select a sub region…</option>
+                      {SUBREGIONS.map((l) => (
+                        <option key={l.value} value={l.value}>
+                          {l.label}
+                        </option>
+                      ))}
+                    </select> */}
+                    <select
+                      id="subregion"
+                      className="form-control"
+                      value={subRegion ?? ""}
+                      onChange={(e) => {
+                        const val = e.target.value || null;
+                        setValue("utm_sub_region", val ?? undefined);
+                        handleSubRegionChange(val);
+                      }}
+                    >
                       <option value="">Select a sub region…</option>
                       {SUBREGIONS.map((l) => (
                         <option key={l.value} value={l.value}>
@@ -384,7 +443,6 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                         </option>
                       ))}
                     </select>
-                   
                     {errors['utm_sub_region' as keyof FormValues] && (
                       <p className="error">
                         {String(errors['utm_sub_region' as keyof FormValues]?.message ?? '')}
@@ -400,7 +458,7 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                       help="Specific country code"
                     />
 
-                    <input
+                    {/* <input
                       id="country"
                       type="text"
                       placeholder="e.g., US, DE, AU"
@@ -409,7 +467,25 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                           setValueAs: v => v === "" ? undefined : v
                         }
                       )}
-                    />
+                    /> */}
+                    <select
+                      id="country"
+                      className="form-control"
+                      autoComplete="off"
+                      value={country ?? ""}
+                      onChange={(e) => {
+                        const val = e.target.value || null;
+                        handleCountryChange(val);
+                      }}
+                    >
+                      <option value="">Select a country…</option>
+
+                      {countryOptions.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
                     {errors['utm_country' as keyof FormValues] && (
                       <p className="error">
                         {String(errors['utm_country' as keyof FormValues]?.message ?? '')}

@@ -5,7 +5,7 @@ import type { UTMFormHandle } from './components/UTMForm/UTMForm';
 
 import './styles/app.css';
 import { useRef } from 'react';
-
+import DiagnosticTester from "@/components/DiagnosticTester";
 
 const now = new Date();
 
@@ -52,10 +52,12 @@ export default function App() {
         <div className="w-full max-w-6xl mx-auto xl:mx-auto">
 
           <h1 className="mb-6 text-2xl font-semibold text-slate-800">UTM Generator</h1>
+          <DiagnosticTester />
           <p>Easily create tracked URLs for your custom campaigns to monitor website traffic. 
             This tool simplifies adding UTM parameters, just fill out the form. It generates a 
             trackable link for use in emails and social media, helping you identify your traffic sources. Enjoy tracking!</p><br />
           <UTMForm ref={formRef} />
+  
         </div>
       </main>
 
