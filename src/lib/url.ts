@@ -64,6 +64,7 @@ export function buildUtmUrl(values: FormValues): string {
  
   set('utm_source', values.utm_source);
   set('utm_medium', values.utm_medium);
+  set('utm_intent', values.utm_intent);
   set('utm_campaign', values.utm_campaign);
   set('utm_effort_type', values.utm_effort_type);
   set('utm_region', values.utm_region);

@@ -1,4 +1,142 @@
 normalized,original,sub_region
+bhutan,Bhutan,apac
+christmas_island,Christmas Island,apac
+cocos_keeling_islands,Cocos (Keeling) Islands,apac
+french_southern_territories,French Southern Territories,apac
+heard_island_and_mcdonald_islands,Heard Island And Mcdonald Islands,apac
+iran_islamic_republic_of,Islamic Republic Of Iran,apac
+kiribati,Kiribati,apac
+mongolia,Mongolia,apac
+nauru,Nauru,apac
+niue,Niue,apac
+norfolk_island,Norfolk Island,apac
+pitcairn,Pitcairn,apac
+tokelau,Tokelau,apac
+tonga,Tonga,apac
+tuvalu,Tuvalu,apac
+wallis_and_futuna,Wallis And Futuna,apac
+angola,Angola,africa
+benin,Benin,africa
+botswana,Botswana,africa
+bouvet_island,Bouvet Island,africa
+burkina_faso,Burkina Faso,africa
+burundi,Burundi,africa
+cameroon,Cameroon,africa
+cape_verde,Cape Verde,africa
+central_african_republic,Central African Republic,africa
+chad,Chad,africa
+comoros,Comoros,africa
+congo,Congo,africa
+congo_the_democratic_republic_of_the,The Democratic Republic Of The Congo,africa
+cote_divoire,Cote D'Ivoire,africa
+djibouti,Djibouti,africa
+equatorial_guinea,Equatorial Guinea,africa
+eritrea,Eritrea,africa
+eswatini,Eswatini,africa
+ethiopia,Ethiopia,africa
+gabon,Gabon,africa
+gambia,Gambia,africa
+ghana,Ghana,africa
+guinea,Guinea,africa
+guineabissau,Guinea-Bissau,africa
+kenya,Kenya,africa
+lesotho,Lesotho,africa
+liberia,Liberia,africa
+madagascar,Madagascar,africa
+malawi,Malawi,africa
+mali,Mali,africa
+mauritania,Mauritania,africa
+mauritius,Mauritius,africa
+mayotte,Mayotte,africa
+mozambique,Mozambique,africa
+namibia,Namibia,africa
+niger,Niger,africa
+nigeria,Nigeria,africa
+palestine_state_of,Palestine, State Of,africa
+reunion,Reunion,africa
+rwanda,Rwanda,africa
+saint_helena_ascension_and_tristan_da_cunha,Saint Helena Ascension And Tristan Da Cunha,africa
+sao_tome_and_principe,Sao Tome And Principe,africa
+senegal,Senegal,africa
+seychelles,Seychelles,africa
+sierra_leone,Sierra Leone,africa
+somalia,Somalia,africa
+south_africa,South Africa,africa
+south_sudan,South Sudan,africa
+sudan,Sudan,africa
+syrian_arab_republic,Syrian Arab Republic,africa
+tanzania_united_republic_of,United Republic Of Tanzania,africa
+togo,Togo,africa
+uganda,Uganda,africa
+western_sahara,Western Sahara,africa
+zambia,Zambia,africa
+zimbabwe,Zimbabwe,africa
+colombia,Colombia,andean
+ecuador,Ecuador,andean
+venezuela,Venezuela,andean
+asia,Asia,asia
+american_samoa,American Samoa,australasia
+antarctica,Antarctica,australasia
+australia,Australia,australasia
+cook_islands,Cook Islands,australasia
+fiji,Fiji,australasia
+french_polynesia,French Polynesia,australasia
+guam,Guam,australasia
+marshall_islands,Marshall Islands,australasia
+micronesia,Micronesia,australasia
+new_caledonia,New Caledonia,australasia
+new_zealand,New Zealand,australasia
+northern_mariana_islands,Northern Mariana Islands,australasia
+other_asia,Other Asia,australasia
+palau,Palau,australasia
+papua_new_guinea,Papua New Guinea,australasia
+samoa,Samoa,australasia
+solomon_islands,Solomon Islands,australasia
+vanuatu,Vanuatu,australasia
+brazil,Brazil,brazil
+anguilla,Anguilla,caribbean
+antigua_and_barbuda,Antigua And Barbuda,caribbean
+aruba,Aruba,caribbean
+bahamas,Bahamas,caribbean
+barbados,Barbados,caribbean
+bermuda,Bermuda,caribbean
+bonaire_sint_eustatius_and_saba,Bonaire Sint Eustatius And Saba,caribbean
+cayman_islands,Cayman Islands,caribbean
+cuba,Cuba,caribbean
+curacao,Curacao,caribbean
+dominica,Dominica,caribbean
+dominican_republic,Dominican Republic,caribbean
+french_guiana,French Guiana,caribbean
+grenada,Grenada,caribbean
+guadeloupe,Guadeloupe,caribbean
+guyana,Guyana,caribbean
+haiti,Haiti,caribbean
+jamaica,Jamaica,caribbean
+martinique,Martinique,caribbean
+montserrat,Montserrat,caribbean
+puerto_rico,Puerto Rico,caribbean
+saint_barthelemy,Saint Barthelemy,caribbean
+saint_lucia,Saint Lucia,caribbean
+saint_maarten,Saint Maarten,caribbean
+saint_martin,Saint Martin,caribbean
+saint_vincent_and_the_grenadines,Saint Vincent And The Grenadines,caribbean
+st_kitts,St. Kitts,caribbean
+suriname,Suriname,caribbean
+trinidad_and_tobago,Trinidad And Tobago,caribbean
+turks_and_caicos_islands,Turks And Caicos Islands,caribbean
+us_virgin_islands,Virgin Islands US,caribbean
+virgin_islands_british,Virgin Islands British,caribbean
+belize,Belize,central_america
+costa_rica,Costa Rica,central_america
+el_salvador,El Salvador,central_america
+guatemala,Guatemala,central_america
+honduras,Honduras,central_america
+nicaragua,Nicaragua,central_america
+panama,Panama,central_america
+china,China,china
+hong_kong,Hong Kong,china
+macau,Macau,china
+taiwan,Taiwan,china
 andorra,Andorra,europe
 albania,Albania,europe
 armenia,Armenia,europe
@@ -61,154 +199,20 @@ switzerland,Switzerland,europe
 tajikistan,Tajikistan,europe
 turkey,Turkey,europe
 turkmenistan,Turkmenistan,europe
-uk,Uk,europe
+uk,United Kingdom,europe
 ukraine,Ukraine,europe
 uzbekistan,Uzbekistan,europe
 aland_islands,Åland Islands,europe
-angola,Angola,africa
-benin,Benin,africa
-botswana,Botswana,africa
-bouvet_island,Bouvet Island,africa
-burkina_faso,Burkina Faso,africa
-burundi,Burundi,africa
-cameroon,Cameroon,africa
-cape_verde,Cape Verde,africa
-central_african_republic,Central African Republic,africa
-chad,Chad,africa
-comoros,Comoros,africa
-congo,Congo,africa
-congo_the_democratic_republic_of_the,"Congo, The Democratic Republic Of The",africa
-cote_divoire,Cote D'Ivoire,africa
-djibouti,Djibouti,africa
-equatorial_guinea,Equatorial Guinea,africa
-eritrea,Eritrea,africa
-eswatini,Eswatini,africa
-ethiopia,Ethiopia,africa
-gabon,Gabon,africa
-gambia,Gambia,africa
-ghana,Ghana,africa
-guinea,Guinea,africa
-guineabissau,Guinea-Bissau,africa
-kenya,Kenya,africa
-lesotho,Lesotho,africa
-liberia,Liberia,africa
-madagascar,Madagascar,africa
-malawi,Malawi,africa
-mali,Mali,africa
-mauritania,Mauritania,africa
-mauritius,Mauritius,africa
-mayotte,Mayotte,africa
-mozambique,Mozambique,africa
-namibia,Namibia,africa
-niger,Niger,africa
-nigeria,Nigeria,africa
-palestine_state_of,"Palestine, State Of",africa
-reunion,Reunion,africa
-rwanda,Rwanda,africa
-saint_helena_ascension_and_tristan_da_cunha,"Saint Helena, Ascension And Tristan Da Cunha",africa
-sao_tome_and_principe,Sao Tome And Principe,africa
-senegal,Senegal,africa
-seychelles,Seychelles,africa
-sierra_leone,Sierra Leone,africa
-somalia,Somalia,africa
-south_africa,South Africa,africa
-south_sudan,South Sudan,africa
-sudan,Sudan,africa
-syrian_arab_republic,Syrian Arab Republic,africa
-tanzania_united_republic_of,"Tanzania, United Republic Of",africa
-togo,Togo,africa
-uganda,Uganda,africa
-western_sahara,Western Sahara,africa
-zambia,Zambia,africa
-zimbabwe,Zimbabwe,africa
-colombia,Colombia,andean
-ecuador,Ecuador,andean
-venezuela,Venezuela,andean
-bhutan,Bhutan,apac
-christmas_island,Christmas Island,apac
-cocos_keeling_islands,Cocos (Keeling) Islands,apac
-french_southern_territories,French Southern Territories,apac
-heard_island_and_mcdonald_islands,Heard Island And Mcdonald Islands,apac
-iran_islamic_republic_of,"Iran, Islamic Republic Of",apac
-kiribati,Kiribati,apac
-mongolia,Mongolia,apac
-nauru,Nauru,apac
-niue,Niue,apac
-norfolk_island,Norfolk Island,apac
-pitcairn,Pitcairn,apac
-tokelau,Tokelau,apac
-tonga,Tonga,apac
-tuvalu,Tuvalu,apac
-wallis_and_futuna,Wallis And Futuna,apac
-american_samoa,American Samoa,astralasia
-antarctica,Antarctica,astralasia
-australia,Australia,astralasia
-cook_islands,Cook Islands,astralasia
-fiji,Fiji,astralasia
-french_polynesia,French Polynesia,astralasia
-guam,Guam,astralasia
-marshall_islands,Marshall Islands,astralasia
-micronesia,Micronesia,astralasia
-new_caledonia,New Caledonia,astralasia
-new_zealand,New Zealand,astralasia
-northern_mariana_islands,Northern Mariana Islands,astralasia
-other_asia,Other Asia,astralasia
-palau,Palau,astralasia
-papua_new_guinea,Papua New Guinea,astralasia
-samoa,Samoa,astralasia
-solomon_islands,Solomon Islands,astralasia
-vanuatu,Vanuatu,astralasia
-anguilla,Anguilla,caribbean
-antigua_and_barbuda,Antigua And Barbuda,caribbean
-aruba,Aruba,caribbean
-bahamas,Bahamas,caribbean
-barbados,Barbados,caribbean
-bermuda,Bermuda,caribbean
-bonaire_sint_eustatius_and_saba,Bonaire Sint Eustatius And Saba,caribbean
-cayman_islands,Cayman Islands,caribbean
-cuba,Cuba,caribbean
-curacao,Curacao,caribbean
-dominica,Dominica,caribbean
-dominican_republic,Dominican Republic,caribbean
-french_guiana,French Guiana,caribbean
-grenada,Grenada,caribbean
-guadeloupe,Guadeloupe,caribbean
-guyana,Guyana,caribbean
-haiti,Haiti,caribbean
-jamaica,Jamaica,caribbean
-martinique,Martinique,caribbean
-montserrat,Montserrat,caribbean
-puerto_rico,Puerto Rico,caribbean
-saint_barthelemy,Saint Barthelemy,caribbean
-saint_lucia,Saint Lucia,caribbean
-saint_maarten,Saint Maarten,caribbean
-saint_martin,Saint Martin,caribbean
-saint_vincent_and_the_grenadines,Saint Vincent And The Grenadines,caribbean
-st_kitts,St. Kitts,caribbean
-suriname,Suriname,caribbean
-trinidad_and_tobago,Trinidad And Tobago,caribbean
-turks_and_caicos_islands,Turks And Caicos Islands,caribbean
-us_virgin_islands,US Virgin Islands,caribbean
-virgin_islands_british,"Virgin Islands, British",caribbean
-belize,Belize,centralAmerica
-costa_rica,Costa Rica,centralAmerica
-el_salvador,El Salvador,centralAmerica
-guatemala,Guatemala,centralAmerica
-honduras,Honduras,centralAmerica
-nicaragua,Nicaragua,centralAmerica
-panama,Panama,centralAmerica
-china,China,china
-hong_kong,Hong Kong,china
-macau,Macau,china
-taiwan,Taiwan,china
 bangladesh,Bangladesh,india
 british_indian_ocean_territory,British Indian Ocean Territory,india
 india,India,india
 maldives,Maldives,india
 nepal,Nepal,india
 sri_lanka,Sri Lanka,india
+japan,Japan,japan
 korea_democratic_peoples_republic_of_north,Korea Democratic Peoples Republic Of North,korea
 korea_republic_of_south_korea,Korea Republic Of South Korea,korea
+latin_america,Latin America,latin_america
 afghanistan,Afghanistan,mena
 algeria,Algeria,mena
 bahrain,Bahrain,mena
@@ -222,54 +226,35 @@ morocco,Morocco,mena
 oman,Oman,mena
 other_africa,Other Africa,mena
 other_middle_east,Other Middle East,mena
-other_middle_east_and_no_africa,Other Middle East And No Africa,mena
+other_middle_east_and_no_africa,Other Middle East And North Africa,mena
 pakistan,Pakistan,mena
 qatar,Qatar,mena
 saudi_arabia,Saudi Arabia,mena
 tunisia,Tunisia,mena
 united_arab_emirates,United Arab Emirates,mena
 yemen,Yemen,mena
-canada,Canada,northAmerica
-united_states_of_america,United States Of America,northAmerica
-cambodia,Cambodia,northASEAN
-lao_peoples_democratic_republic,Lao Peoples Democratic Republic,northASEAN
-myanmar,Myanmar,northASEAN
-philippines,Philippines,northASEAN
-thailand,Thailand,northASEAN
-timorleste,Timor-Leste,northASEAN
-vietnam,Vietnam,northASEAN
-other_caribbean,Other Caribbean,otherLatinAmerica
-other_latin_america,Other Latin America,otherLatinAmerica
-saint_pierre_and_miquelon,Saint Pierre And Miquelon,otherLatinAmerica
-brunei_darussalam,Brunei Darussalam,southASEAN
-indonesia,Indonesia,southASEAN
-malaysia,Malaysia,southASEAN
-singapore,Singapore,southASEAN
-argentina,Argentina,southernCone
-bolivia,Bolivia,southernCone
-chile,Chile,southernCone
-falkland_islands_malvinas,Falkland Islands Malvinas,southernCone
-paraguay,Paraguay,southernCone
-peru,Peru,southernCone
-south_georgia_and_the_south_sandwich_islands,South Georgia And The South Sandwich Islands,southernCone
-uruguay,Uruguay,southernCone
-asia,Asia,All Countries
-bonaire_sint_eustatius_and_saba,"Bonaire, Sint Eustatius And Saba",All Countries
-brazil,Brazil,All Countries
-bruneidarussalam,Brunei-Darussalam,All Countries
-cookislands,Cook-Islands,All Countries
-falkland_islands_malvinas,Falkland Islands (Malvinas),All Countries
-guinea_bissau,Guinea Bissau,All Countries
-hongkong,Hong-Kong,All Countries
-japan,Japan,All Countries
-korea_democratic_peoples_republic_of_north,"Korea, Democratic People's Republic Of (North)",All Countries
-korea_republic_of_southkorea,"Korea, Republic Of (South-Korea)",All Countries
-lao_peoples_democratic_republic,Lao People's Democratic Republic,All Countries
-latin_america,Latin America,All Countries
-mexico,Mexico,All Countries
-micronesia_federated_states_of,Micronesia (Federated States Of),All Countries
-middle_east_and_africa,Middle East And Africa,All Countries
-southafrica,South-Africa,All Countries
-stkitts,St.Kitts,All Countries
-uk,UK,All Countries
-united_states_minor_outlying_islands,United States Minor Outlying Islands,All Countries
+mexico,Mexico,mexico
+cambodia,Cambodia,north_asean
+lao_peoples_democratic_republic,Lao Peoples Democratic Republic,north_asean
+myanmar,Myanmar,north_asean
+philippines,Philippines,north_asean
+thailand,Thailand,north_asean
+timorleste,Timor-Leste,north_asean
+vietnam,Vietnam,north_asean
+canada,Canada,north_america
+united_states_of_america,United States Of America,north_america
+other_caribbean,Other Caribbean,other_latin_america
+other_latin_america,Other Latin America,other_latin_america
+saint_pierre_and_miquelon,Saint Pierre And Miquelon,other_latin_america
+brunei_darussalam,Brunei Darussalam,south_asean
+indonesia,Indonesia,south_asean
+malaysia,Malaysia,south_asean
+singapore,Singapore,south_asean
+argentina,Argentina,southern_cone
+bolivia,Bolivia,southern_cone
+chile,Chile,southern_cone
+falkland_islands_malvinas,Falkland Islands Malvinas,southern_cone
+paraguay,Paraguay,southern_cone
+peru,Peru,southern_cone
+south_georgia_and_the_south_sandwich_islands,South Georgia And The South Sandwich Islands,southern_cone
+uruguay,Uruguay,southern_cone

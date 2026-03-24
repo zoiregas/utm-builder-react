@@ -1,5 +1,5 @@
 {
-    "_notes": "Taxonomy values use '+' instead of snake_case between words. This preserves multi-word semantics.",
+  "_notes": "Taxonomy values use '+' instead of snake_case between words. This preserves multi-word semantics.",
   "sources": [
     {
       "label": "Google Ads",
@@ -18,7 +18,6 @@
       "value": "tradeshows"
     }
   ],
-
   "effort-type": [
     {
       "value": "always+on+evergreen",
@@ -45,125 +44,362 @@
       "label": "Unspecified"
     }
   ],
-
   "mediums": [
     {
-      "label": "CPC",
-      "value": "cpc"
+      "label": "Paid Search",
+      "value": "Paid Search"
     },
     {
       "label": "Paid Social",
-      "value": "paid+social"
+      "value": "Paid Social"
     },
     {
-      "label": "Email",
-      "value": "email"
+      "label": "Paid Video",
+      "value": "Paid Video"
+    },
+    {
+      "label": "Affiliate",
+      "value": "Affiliate"
+    },
+    {
+      "label": "Audio",
+      "value": "Audio"
     },
     {
       "label": "Display",
-      "value": "display"
+      "value": "Display"
+    },
+    {
+      "label": "Email",
+      "value": "Email"
+    },
+    {
+      "label": "Organic",
+      "value": "Organic"
+    },
+    {
+      "label": "Print",
+      "value": "Print"
+    },
+    {
+      "label": "Site Referral",
+      "value": "Site Referral"
+    },
+    {
+      "label": "Survey",
+      "value": "Survey"
     }
   ],
-  
   "regions": [
-  {
-    "label": "Asia",
-    "value": "asia"
-  },
-  {
-    "label": "EMEA",
-    "value": "emea"
-  },
-  {
-    "label": "Greater China",
-    "value": "greater+china"
-  },
-  {
-    "label": "Latin America",
-    "value": "latin+america"
-  },
-  {
-    "label": "NAM",
-    "value": "nam"
-  }
-],
-"sub_region": [
-  { "label": "APAC",                "value": "apac" },
-  { "label": "Africa",              "value": "africa" },
-  { "label": "Andean",              "value": "andean" },
-  { "label": "Asia",                "value": "asia" },
-  { "label": "Australasia",         "value": "australasia" },
-  { "label": "Brazil",              "value": "brazil" },
-  { "label": "Caribbean",           "value": "caribbean" },
-  { "label": "Central America",     "value": "central_america" },
-  { "label": "China",               "value": "china" },
-  { "label": "Europe",              "value": "europe" },
-  { "label": "India",               "value": "india" },
-  { "label": "Japan",               "value": "japan" },
-  { "label": "Korea",               "value": "korea" },
-  { "label": "Latin America",       "value": "latin_america" },
-  { "label": "MENA",                "value": "mena" },
-  { "label": "Mexico",              "value": "mexico" },
-  { "label": "North ASEAN",         "value": "north_asean" },
-  { "label": "North America",       "value": "north_america" },
-  { "label": "Other Latin America", "value": "other_latin_america" },
-  { "label": "South ASEAN",         "value": "south_asean" },
-  { "label": "Southern Cone",       "value": "southern_cone" }
-],
-
- "languages": [
-  { "label": "AT-de", "value": "AT-de" },
-  { "label": "AU-en", "value": "AU-en" },
-  { "label": "BE-nl", "value": "BE-nl" },
-  { "label": "BE-fr", "value": "BE-fr" },
-  { "label": "BG-bg", "value": "BG-bg" },
-  { "label": "BR-pt", "value": "BR-pt" },
-  { "label": "CA-en", "value": "CA-en" },
-  { "label": "CH-de", "value": "CH-de" },
-  { "label": "CH-fr", "value": "CH-fr" },
-  { "label": "CZ-cs", "value": "CZ-cs" },
-  { "label": "CN-zh", "value": "CN-zh" },
-  { "label": "DE-de", "value": "DE-de" },
-  { "label": "DK-da", "value": "DK-da" },
-  { "label": "EMEA-en", "value": "EMEA-en" },
-  { "label": "EMEA-fr", "value": "EMEA-fr" },
-  { "label": "ES-es", "value": "ES-es" },
-  { "label": "FR-fr", "value": "FR-fr" },
-  { "label": "GB-en", "value": "GB-en" },
-  { "label": "GR-el", "value": "GR-el" },
-  { "label": "HR-hr", "value": "HR-hr" },
-  { "label": "HU-hu", "value": "HU-hu" },
-  { "label": "ID-en", "value": "ID-en" },
-  { "label": "IE-en", "value": "IE-en" },
-  { "label": "IN-en", "value": "IN-en" },
-  { "label": "IT-it", "value": "IT-it" },
-  { "label": "JP-ja", "value": "JP-ja" },
-  { "label": "KR-ko", "value": "KR-ko" },
-  { "label": "LATAM-es", "value": "LATAM-es" },
-  { "label": "MENA-en", "value": "MENA-en" },
-  { "label": "MENA-fr", "value": "MENA-fr" },
-  { "label": "MY-en", "value": "MY-en" },
-  { "label": "NL-nl", "value": "NL-nl" },
-  { "label": "NZ-en", "value": "NZ-en" },
-  { "label": "PL-pl", "value": "PL-pl" },
-  { "label": "PT-pt", "value": "PT-pt" },
-  { "label": "PT-br", "value": "PT-br" },
-  { "label": "RO-ro", "value": "RO-ro" },
-  { "label": "RU-ru", "value": "RU-ru" },
-  { "label": "SE-sv", "value": "SE-sv" },
-  { "label": "SEA-en", "value": "SEA-en" },
-  { "label": "SI-sl", "value": "SI-sl" },
-  { "label": "SSA-en", "value": "SSA-en" },
-  { "label": "SK-sk", "value": "SK-sk" },
-  { "label": "SL-sl", "value": "SL-sl" },
-  { "label": "TH-th", "value": "TH-th" },
-  { "label": "TR-tr", "value": "TR-tr" },
-  { "label": "US-en", "value": "US-en" },
-  { "label": "VN-vn", "value": "VN-vn" },
-  { "label": "Default", "value": "Default" },
-  { "label": "Multiple", "value": "Multiple" }
-],
-
+    {
+      "label": "Asia",
+      "value": "asia"
+    },
+    {
+      "label": "EMEA",
+      "value": "emea"
+    },
+    {
+      "label": "Greater China",
+      "value": "greater+china"
+    },
+    {
+      "label": "Latin America",
+      "value": "latin+america"
+    },
+    {
+      "label": "NAM",
+      "value": "nam"
+    }
+  ],
+  "sub_region": [
+    {
+      "label": "APAC",
+      "value": "apac"
+    },
+    {
+      "label": "Africa",
+      "value": "africa"
+    },
+    {
+      "label": "Andean",
+      "value": "andean"
+    },
+    {
+      "label": "Asia",
+      "value": "asia"
+    },
+    {
+      "label": "Australasia",
+      "value": "australasia"
+    },
+    {
+      "label": "Brazil",
+      "value": "brazil"
+    },
+    {
+      "label": "Caribbean",
+      "value": "caribbean"
+    },
+    {
+      "label": "Central America",
+      "value": "central_america"
+    },
+    {
+      "label": "China",
+      "value": "china"
+    },
+    {
+      "label": "Europe",
+      "value": "europe"
+    },
+    {
+      "label": "India",
+      "value": "india"
+    },
+    {
+      "label": "Japan",
+      "value": "japan"
+    },
+    {
+      "label": "Korea",
+      "value": "korea"
+    },
+    {
+      "label": "Latin America",
+      "value": "latin_america"
+    },
+    {
+      "label": "MENA",
+      "value": "mena"
+    },
+    {
+      "label": "Mexico",
+      "value": "mexico"
+    },
+    {
+      "label": "North ASEAN",
+      "value": "north_asean"
+    },
+    {
+      "label": "North America",
+      "value": "north_america"
+    },
+    {
+      "label": "Other Latin America",
+      "value": "other_latin_america"
+    },
+    {
+      "label": "South ASEAN",
+      "value": "south_asean"
+    },
+    {
+      "label": "Southern Cone",
+      "value": "southern_cone"
+    }
+  ],
+  "languages": [
+    {
+      "label": "AT-de",
+      "value": "AT-de"
+    },
+    {
+      "label": "AU-en",
+      "value": "AU-en"
+    },
+    {
+      "label": "BE-nl",
+      "value": "BE-nl"
+    },
+    {
+      "label": "BE-fr",
+      "value": "BE-fr"
+    },
+    {
+      "label": "BG-bg",
+      "value": "BG-bg"
+    },
+    {
+      "label": "BR-pt",
+      "value": "BR-pt"
+    },
+    {
+      "label": "CA-en",
+      "value": "CA-en"
+    },
+    {
+      "label": "CH-de",
+      "value": "CH-de"
+    },
+    {
+      "label": "CH-fr",
+      "value": "CH-fr"
+    },
+    {
+      "label": "CZ-cs",
+      "value": "CZ-cs"
+    },
+    {
+      "label": "CN-zh",
+      "value": "CN-zh"
+    },
+    {
+      "label": "DE-de",
+      "value": "DE-de"
+    },
+    {
+      "label": "DK-da",
+      "value": "DK-da"
+    },
+    {
+      "label": "EMEA-en",
+      "value": "EMEA-en"
+    },
+    {
+      "label": "EMEA-fr",
+      "value": "EMEA-fr"
+    },
+    {
+      "label": "ES-es",
+      "value": "ES-es"
+    },
+    {
+      "label": "FR-fr",
+      "value": "FR-fr"
+    },
+    {
+      "label": "GB-en",
+      "value": "GB-en"
+    },
+    {
+      "label": "GR-el",
+      "value": "GR-el"
+    },
+    {
+      "label": "HR-hr",
+      "value": "HR-hr"
+    },
+    {
+      "label": "HU-hu",
+      "value": "HU-hu"
+    },
+    {
+      "label": "ID-en",
+      "value": "ID-en"
+    },
+    {
+      "label": "IE-en",
+      "value": "IE-en"
+    },
+    {
+      "label": "IN-en",
+      "value": "IN-en"
+    },
+    {
+      "label": "IT-it",
+      "value": "IT-it"
+    },
+    {
+      "label": "JP-ja",
+      "value": "JP-ja"
+    },
+    {
+      "label": "KR-ko",
+      "value": "KR-ko"
+    },
+    {
+      "label": "LATAM-es",
+      "value": "LATAM-es"
+    },
+    {
+      "label": "MENA-en",
+      "value": "MENA-en"
+    },
+    {
+      "label": "MENA-fr",
+      "value": "MENA-fr"
+    },
+    {
+      "label": "MY-en",
+      "value": "MY-en"
+    },
+    {
+      "label": "NL-nl",
+      "value": "NL-nl"
+    },
+    {
+      "label": "NZ-en",
+      "value": "NZ-en"
+    },
+    {
+      "label": "PL-pl",
+      "value": "PL-pl"
+    },
+    {
+      "label": "PT-pt",
+      "value": "PT-pt"
+    },
+    {
+      "label": "PT-br",
+      "value": "PT-br"
+    },
+    {
+      "label": "RO-ro",
+      "value": "RO-ro"
+    },
+    {
+      "label": "RU-ru",
+      "value": "RU-ru"
+    },
+    {
+      "label": "SE-sv",
+      "value": "SE-sv"
+    },
+    {
+      "label": "SEA-en",
+      "value": "SEA-en"
+    },
+    {
+      "label": "SI-sl",
+      "value": "SI-sl"
+    },
+    {
+      "label": "SSA-en",
+      "value": "SSA-en"
+    },
+    {
+      "label": "SK-sk",
+      "value": "SK-sk"
+    },
+    {
+      "label": "SL-sl",
+      "value": "SL-sl"
+    },
+    {
+      "label": "TH-th",
+      "value": "TH-th"
+    },
+    {
+      "label": "TR-tr",
+      "value": "TR-tr"
+    },
+    {
+      "label": "US-en",
+      "value": "US-en"
+    },
+    {
+      "label": "VN-vn",
+      "value": "VN-vn"
+    },
+    {
+      "label": "Default",
+      "value": "Default"
+    },
+    {
+      "label": "Multiple",
+      "value": "Multiple"
+    }
+  ],
   "mcc": [
     "not-set",
     "IIB",
@@ -206,46 +442,144 @@
     "UKN",
     "All Values"
   ],
- "branchCode": {
-  "categories": [
-    { "label": "Agri", "value": "agri" },
-    { "label": "Aquaculture", "value": "aquaculture" },
-    { "label": "B01", "value": "b01" },
-    { "label": "Bulk", "value": "bulk" },
-    { "label": "CAG", "value": "cag" },
-    { "label": "Chemical", "value": "chemical" },
-    { "label": "Clinical", "value": "clinical" },
-    { "label": "DK01", "value": "dk01" },
-    { "label": "Education", "value": "education" },
-    { "label": "Energy", "value": "energy" },
-    { "label": "Energy/Power", "value": "energy+power" },
-    { "label": "Engg", "value": "engg" },
-    { "label": "Equip", "value": "equip" },
-    { "label": "Food", "value": "food" },
-    { "label": "General", "value": "general" },
-    { "label": "Government", "value": "government" },
-    { "label": "Interco", "value": "interco" },
-    { "label": "Laboratory", "value": "laboratory" },
-    { "label": "Life", "value": "life" },
-    { "label": "Marine", "value": "marine" },
-    { "label": "Medical", "value": "medical" },
-    { "label": "Metal", "value": "metal" },
-    { "label": "NL01", "value": "nl01" },
-    { "label": "Not", "value": "not" },
-    { "label": "Oil", "value": "oil" },
-    { "label": "Others", "value": "others" },
-    { "label": "Palm", "value": "palm" },
-    { "label": "Pharmaceutical", "value": "pharmaceutical" },
-    { "label": "Reseller", "value": "reseller" },
-    { "label": "Semiconductor", "value": "semiconductor" },
-    { "label": "TR02", "value": "tr02" },
-    { "label": "Waste", "value": "waste" },
-    { "label": "Water", "value": "water" }
-  ],
-
-  "numeric-range": {
-    "min": 0,
-    "max": 9999
+  "branchCode": {
+    "categories": [
+      {
+        "label": "Agri",
+        "value": "agri"
+      },
+      {
+        "label": "Aquaculture",
+        "value": "aquaculture"
+      },
+      {
+        "label": "B01",
+        "value": "b01"
+      },
+      {
+        "label": "Bulk",
+        "value": "bulk"
+      },
+      {
+        "label": "CAG",
+        "value": "cag"
+      },
+      {
+        "label": "Chemical",
+        "value": "chemical"
+      },
+      {
+        "label": "Clinical",
+        "value": "clinical"
+      },
+      {
+        "label": "DK01",
+        "value": "dk01"
+      },
+      {
+        "label": "Education",
+        "value": "education"
+      },
+      {
+        "label": "Energy",
+        "value": "energy"
+      },
+      {
+        "label": "Energy/Power",
+        "value": "energy+power"
+      },
+      {
+        "label": "Engg",
+        "value": "engg"
+      },
+      {
+        "label": "Equip",
+        "value": "equip"
+      },
+      {
+        "label": "Food",
+        "value": "food"
+      },
+      {
+        "label": "General",
+        "value": "general"
+      },
+      {
+        "label": "Government",
+        "value": "government"
+      },
+      {
+        "label": "Interco",
+        "value": "interco"
+      },
+      {
+        "label": "Laboratory",
+        "value": "laboratory"
+      },
+      {
+        "label": "Life",
+        "value": "life"
+      },
+      {
+        "label": "Marine",
+        "value": "marine"
+      },
+      {
+        "label": "Medical",
+        "value": "medical"
+      },
+      {
+        "label": "Metal",
+        "value": "metal"
+      },
+      {
+        "label": "NL01",
+        "value": "nl01"
+      },
+      {
+        "label": "Not",
+        "value": "not"
+      },
+      {
+        "label": "Oil",
+        "value": "oil"
+      },
+      {
+        "label": "Others",
+        "value": "others"
+      },
+      {
+        "label": "Palm",
+        "value": "palm"
+      },
+      {
+        "label": "Pharmaceutical",
+        "value": "pharmaceutical"
+      },
+      {
+        "label": "Reseller",
+        "value": "reseller"
+      },
+      {
+        "label": "Semiconductor",
+        "value": "semiconductor"
+      },
+      {
+        "label": "TR02",
+        "value": "tr02"
+      },
+      {
+        "label": "Waste",
+        "value": "waste"
+      },
+      {
+        "label": "Water",
+        "value": "water"
+      }
+    ],
+    "numeric-range": {
+      "min": 0,
+      "max": 9999
+    }
   }
-}
 }

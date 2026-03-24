@@ -56,7 +56,11 @@ export const BranchCodeUnionSchema = z.union([
 export const baseSchema = z.object({
   baseUrl: urlString,
   utm_source: safeTokenLoose.max(32, "Must be 32 characters or fewer"),
-  utm_medium: safeTokenLoose,
+  utm_medium: z.string().regex(
+    /^[A-Za-z0-9\-_+ ]+$/,
+    "Use letters, numbers, hyphen, plus, underscore, or space"
+  ),
+  utm_intent: z.string().optional(), // appears only when medium chosen
   utm_campaign: safeTokenLoose.max(64, "Must be 64 characters or fewer"),
   utm_effort_type: safeTokenLoose.min(1, "Select effort type"),
 
@@ -72,42 +76,42 @@ export const baseSchema = z.object({
 
   // ✅ FREE FIELDS (minimal change, safe for existing tests)
 
-utm_term: z
-  .string()
-  .max(64, "Must be 64 characters or fewer")
-  .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
-  .optional()
-  .or(z.literal("")),
+  utm_term: z
+    .string()
+    .max(64, "Must be 64 characters or fewer")
+    .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
+    .optional()
+    .or(z.literal("")),
 
-utm_content: z
-  .string()
-  .max(64, "Must be 64 characters or fewer")
-  .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
-  .optional()
-  .or(z.literal("")),
+  utm_content: z
+    .string()
+    .max(64, "Must be 64 characters or fewer")
+    .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
+    .optional()
+    .or(z.literal("")),
 
-utm_promotional_code: z
-  .string()
-  .max(32, "Must be 32 characters or fewer")
-  .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
-  .optional()
-  .or(z.literal("")),
+  utm_promotional_code: z
+    .string()
+    .max(32, "Must be 32 characters or fewer")
+    .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
+    .optional()
+    .or(z.literal("")),
 
-utm_major: z
-  .string()
-  .max(32, "Must be 32 characters or fewer")
-  .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
-  .optional()
-  .or(z.literal("")),
+  utm_major: z
+    .string()
+    .max(32, "Must be 32 characters or fewer")
+    .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, plus signs or underscores allowed")
+    .optional()
+    .or(z.literal("")),
 
-utm_product_line: z
-  .string()
-  .max(32, "Must be 32 characters or fewer")
-  .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, Plus signs or underscores allowed")
-  .optional()
-  .or(z.literal("")),
+  utm_product_line: z
+    .string()
+    .max(32, "Must be 32 characters or fewer")
+    .regex(/^[A-Za-z0-9_+-]*$/, "Only letters, numbers, hyphens, Plus signs or underscores allowed")
+    .optional()
+    .or(z.literal("")),
 
-utm_mcc: MCC.optional().or(z.literal("")),
+  utm_mcc: MCC.optional().or(z.literal("")),
 
   // ✅ ✅ ✅ FINAL CORRECT VERSION
   utm_branch_code: BranchCodeUnionSchema.optional(),

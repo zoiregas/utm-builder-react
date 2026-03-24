@@ -36,5 +36,5 @@
     "include": [
       "src",
       "tailwind.config.js"
-    ]
+, "tests/url.test.ts", "tests/test-utils"    ]
   }

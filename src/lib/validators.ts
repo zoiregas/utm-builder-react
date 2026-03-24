@@ -20,15 +20,41 @@ export const digitsOnly = z
   .regex(/^\d+$/, "Digits only");
 
 // URL string with clearer message
-export const urlString = z
+ export const urlString = z
   .string()
   .transform((s) => s.trim())
+  // ✅ HTTPS validation stays the same
   .refine((val) => {
     try {
-      // Throws on invalid URLs
       const u = new URL(val);
-      return u.protocol === 'https:';
+      return u.protocol === "https:";
     } catch {
       return false;
     }
-  }, { message: 'Enter a valid URL using https (e.g., https://example.com/page)' });
+  }, {
+    message:
+      "Enter a valid URL using https (e.g., https://example.com/page)",
+  })
+  // ✅ Improved forbidden Hach-domain sanitization
+  .transform((val, ctx) => {
+    // Match ANY https://www.xx.hach.com, no matter the path/query
+    const pattern = /^https:\/\/www\.([a-z]{2,})\.hach\.com(\/.*)?$/i;
+    const match = val.match(pattern);
+
+    if (match) {
+      const region = match[1].toLowerCase();
+      const tail = match[2] ?? ""; // preserve the /path or ?query
+
+      const corrected = `https://${region}.hach.com${tail}`;
+
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: `This pattern is invalid for subdomains. Please correct: ${corrected}`,
+      });
+
+      return corrected;
+    }
+
+    return val;
+  });
+

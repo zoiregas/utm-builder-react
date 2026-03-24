@@ -1,6 +1,6 @@
 /* src/lib/url.test.ts */
 import { describe, it, expect } from "vitest";
-import { buildUtmUrl } from "./url";
+import { buildUtmUrl } from "../src/lib/url";
 import { schema } from "@/lib/schema";
 
 // ✅ Zod test helpers (V3-safe)
@@ -8,7 +8,7 @@ import {
   expectSuccess,
   expectFailure,
   expectErrorMessage,
-} from "@/test-utils/zod";
+} from "./test-utils/zod";
 
 // ✅ Helper: "no branch code selected"
 const NONE = undefined;

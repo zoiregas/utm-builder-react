@@ -30,6 +30,12 @@
         "maxLength": 32,
         "description": "Marketing medium (cpc, email, paid_social). Lowercased before URL output."
       },
+      "utm_intent": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "maxLength": 32,
+        "description": "Marketing medium (cpc, email, paid_social). Lowercased before URL output."
+      },
       "utm_campaign": {
         "type": "string",
         "pattern": "^[A-Za-z0-9_-]+$",

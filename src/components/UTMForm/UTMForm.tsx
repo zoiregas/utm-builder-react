@@ -1,71 +1,48 @@
-
 // src/components/UTMForm/UTMForm.tsx
 import { useEffect, forwardRef, useImperativeHandle, useState } from "react";
-import { useForm, FormProvider } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import toast, { Toaster } from 'react-hot-toast';
-import { schema, type FormValues } from '../../lib/schema';
-import { buildUtmUrl } from '../../lib/url';
-import taxonomy from '../../data/taxonomy.json';
-import { MCC_VALUES } from '../../lib/enums/mcc';
-import { GeneratedUrlCard } from './GeneratedUrlCard';
+import { useForm, FormProvider } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import toast, { Toaster } from "react-hot-toast";
+import { schema, type FormValues } from "../../lib/schema";
+import { buildUtmUrl } from "../../lib/url";
+import taxonomy from "../../data/taxonomy.json";
+import { MCC_VALUES } from "../../lib/enums/mcc";
+import { GeneratedUrlCard } from "./GeneratedUrlCard";
 import { BranchCodeField } from "@/components/UTMForm/BranchCodeField";
 import { FormLabelWithHelp } from "./FormLabelWithHelp";
 import { getCountriesForSubRegion } from "@/lib/getCountriesForSubRegion";
+import { loadCountries } from "@/lib/loadCountries";
+import { intentMap } from "@/lib/intentMap";
+import type { CountryRecord } from "@/lib/loadCountries";
+
+
+interface CountryOption { // interface is like a form template
+  normalized: string;
+  original: string;
+}
 
 export type UTMFormHandle = { reset: () => void };
 
 const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
-    // ✅ 1. Local component state (must be first)
+  // -------------------------------------------------------------
+  // ✅ 1. Local component state
+  // -------------------------------------------------------------
   const [subRegion, setSubRegion] = useState<string | null>(null);
   const [country, setCountry] = useState<string | null>(null);
-  const [countryOptions, setCountryOptions] = useState<string[]>(["All Countries"]);
-
-   // ✅ 2. Handlers (must use stable state ^ above ^)
-  // ✅ When sub-region changes
-  async function handleSubRegionChange(value: string | null) {
-    console.log("🔥 handleSubRegionChange fired with:", value);
-    setSubRegion(value);
-
-    if (!value) {
-      // Rule 6: Clearing sub-region resets country + default list
-      setCountry(null);
-      setCountryOptions(["All Countries"]);
-      setValue("utm_country", undefined);
-      return;
-    }
-
-    // Rule 1 + 3: Load countries for selected sub-region (from CSV)
-    const list = await getCountriesForSubRegion(value);
-    console.log("✅ Countries loaded:", list);
-    setCountryOptions(list);
-
-    // If current selected country not in the list, clear it
-    if (!list.includes(country || "")) {
-      setCountry(null);
-      setValue("utm_country", undefined);
-    }
-  }
-
-  // ✅ When country changes
-  function handleCountryChange(value: string | null) {
-    setCountry(value);
-    setValue("utm_country", value ?? undefined);
-    // Rule 5: Do NOT change sub-region
-  }
- 
-  // ✅ 3. React Hook Form setup
-  // 1) Build the full methods object, then destructure what you need (react-hook-form definitions)
+  const [countryOptions, setCountryOptions] = useState<CountryOption[]>([]);
+  // -------------------------------------------------------------
+  // ✅ 2. React Hook Form setup — must come BEFORE using watch()
+  // -------------------------------------------------------------
   const methods = useForm<FormValues>({
     resolver: zodResolver(schema),
-    mode: 'onChange',
+    mode: "onChange",
     reValidateMode: "onChange",
     shouldUseNativeValidation: false,
-    criteriaMode: "all",      // <-- ✅ show all errors per field
+    criteriaMode: "all",
     shouldFocusError: true,
     shouldUnregister: true,
     defaultValues: {
-      baseUrl: 'https://example.com/landing',
+      baseUrl: "https://example.com/landing",
       utm_source: undefined,
       utm_medium: undefined,
       utm_campaign: undefined,
@@ -75,7 +52,7 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
       utm_launch_month: undefined,
       utm_launch_year: undefined,
 
-      // optional fields 
+      // optional fields
       utm_sub_region: undefined,
       utm_country: undefined,
       utm_term: undefined,
@@ -85,23 +62,123 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
       utm_product_line: undefined,
       utm_mcc: undefined,
       utm_branch_code: undefined,
-
+      utm_intent: undefined,
     },
   });
 
-  // ✅ Force component re-render whenever any field changes. 
-  // Once the branch code is correctly implemented, you can safely remove this entire block.
-  // const [_, forceRerender] = useState({});
+  // Extract RHF helpers
+  const { watch, setValue } = methods;
 
-  // useEffect(() => {
-  //   const subscription = methods.watch(() => {
-  //     forceRerender({});
-  //   });
-  //   return () => subscription.unsubscribe();
-  // }, [methods]);
+  // -------------------------------------------------------------
+  // ✅ 3. Intent dynamic logic
+  // -------------------------------------------------------------
+  const medium = watch("utm_medium"); // correct field name
+  const intentOptions = medium ? intentMap[medium] : null;
+
+  // Clear intent when Medium changes
+  useEffect(() => {
+    setValue("utm_intent", "");
+  }, [medium, setValue]);
+
+  
+useEffect(() => {
+  console.log("✅ MEDIUM VALUE RECEIVED:", medium);
+}, [medium]);
+
+  // ✅ Load full CSV list on mount
+  useEffect(() => {
+    async function loadAllCountriesOnMount() {
+      const records = await loadCountries(); // ✅ correct CSV loader
+
+      const all = records.map((r: CountryRecord) => ({
+        normalized: r.normalized,
+        original: r.original
+      })).sort((a, b) => a.original.localeCompare(b.original));
+
+      setCountryOptions(all);
+
+    }
+
+    loadAllCountriesOnMount();
+  }, []);
+
+  // ✅ Reload full list whenever sub-region becomes empty (e.g., after reset)
+  useEffect(() => {
+    const sub = watch("utm_sub_region");
+
+    if (!sub) {
+      async function reloadAllCountries() {
+        const records = await loadCountries();  // ✅ returns CountryRecord[]
+        const all = records.map((r: CountryRecord) => ({
+          normalized: r.normalized,
+          original: r.original,
+        })).sort((a, b) => a.original.localeCompare(b.original));
+
+        setCountryOptions(all);     // ✅ now correct shape: CountryOption[]
+        setCountry(null);
+        setValue("utm_country", undefined);
+      }
+
+      reloadAllCountries();
+    }
+  }, [watch("utm_sub_region")]);
+
+  // -------------------------------------------------------------
+  // ✅ 4. Handlers
+  // -------------------------------------------------------------
+  async function handleSubRegionChange(value: string | null) {
+    console.log("🔥 handleSubRegionChange fired with:", value);
+    setSubRegion(value);
+
+    if (!value) {
+      // ✅ Sub-region cleared → restore all countries
+      const records = await loadCountries();
+      const all = records.map((r: CountryRecord) => ({
+        normalized: r.normalized,
+        original: r.original,
+      }));
+      setCountryOptions(all);
+      setCountry(null);
+      setValue("utm_country", undefined);
+      return;
+    }
+// ✅ Sub-region selected → filtered list
+const originalList = await getCountriesForSubRegion(value); 
+console.log("✅ Countries loaded:", originalList);
 
 
-  // ✅ Diagnostic reactive logging – this WILL show live values
+// ✅ Load ALL CSV rows (normalized + original)
+const allRecords = await loadCountries(); // CountryRecord[]
+
+
+// ✅ Match by ORIGINAL name, because getCountriesForSubRegion returns ORIGINALS
+const filtered: CountryOption[] = allRecords
+  .filter((r: CountryRecord) => originalList.includes(r.original))
+  .map((r: CountryRecord) => ({
+    normalized: r.normalized,
+    original: r.original,
+  })).sort((a, b) => a.original.localeCompare(b.original));
+
+
+setCountryOptions(filtered);  // ✅ correct shape
+
+
+// ✅ If current selected country isn't valid for new list, clear it
+if (!filtered.some((c) => c.normalized === country)) {
+  setCountry(null);
+  setValue("utm_country", undefined);
+}
+
+
+  }
+
+  function handleCountryChange(value: string | null) {
+    setCountry(value);
+    setValue("utm_country", value ?? undefined);
+  }
+  // -------------------------------------------------------------
+  // ✅ 5. Diagnostics (safe to keep)
+  // -------------------------------------------------------------
   useEffect(() => {
     console.log("🟡 LIVE VALUES FED TO ZOD:", methods.getValues());
     console.log("🟡 LIVE VALID:", methods.formState.isValid);
@@ -109,22 +186,19 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
   }, [methods.formState.isValid, methods.formState.isDirty]);
 
   console.log("FORM ERRORS:", methods.formState.errors);
-
   console.log("formState.isValid =", methods.formState.isValid);
-  console.log("formState.errors =", methods.formState.errors);
+  console.log("💡 Medium selected:", medium);
 
   const {
     register,
     handleSubmit,
     reset,
-    setValue,
     formState: { errors },
   } = methods;
 
-
-  
-
-  // 2) JSON options
+  // -------------------------------------------------------------
+  // ✅ 6. Taxonomy JSON
+  // -------------------------------------------------------------
   const {
     sources: SOURCES,
     ["effort-type"]: EFFORT,
@@ -141,46 +215,42 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
     ["sub_region"]: { label: string; value: string }[];
   };
 
-
-
-// ✅ 4. Zod safeParse 
-  // ZOD-FIRST VALIDATION: Source of truth - alternative to RHF's valid/inValid state, which can become stale
-  // Build preview URL only when schema passes
+  // -------------------------------------------------------------
+  // ✅ 7. Zod safeParse for final URL generation
+  // -------------------------------------------------------------
   const parsed = schema.safeParse(methods.getValues());
-
-  const utmUrl = parsed.success
-    ? buildUtmUrl(parsed.data)
-    : "";
-
+  const utmUrl = parsed.success ? buildUtmUrl(parsed.data) : "";
   const isFormValid = parsed.success;
 
   const onCopy = async () => {
     if (!utmUrl) return;
     try {
       await navigator.clipboard.writeText(utmUrl);
-      toast.success('UTM URL copied to clipboard');
+      toast.success("UTM URL copied to clipboard");
     } catch {
-      toast.error('Copy failed. Select and copy manually.');
+      toast.error("Copy failed. Select and copy manually.");
     }
   };
 
   const onReset = () => {
     reset();
-    toast('Form reset', { icon: '↺' });
+    toast("Form reset", { icon: "↺" });
   };
 
-
-  // Expose reset() to parent (App)
   useImperativeHandle(ref, () => ({
     reset: onReset,
   }));
 
-
   const onSubmit = () => {
-    if (utmUrl) toast.success('Valid link prepared');
+    if (utmUrl) toast.success("Valid link prepared");
   };
 
-  // ✅ 5. JSX return
+  // -------------------------------------------------------------
+  // ✅ 8. FORM JSX 
+  // -------------------------------------------------------------
+  // 
+  // -------------------------------------------------------------
+
   return (
     <div className="utm-form px-2 sm:px-4">
 
@@ -262,27 +332,73 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                       <p className="error">{errors.utm_source.message}</p>
                     )}
                   </div>
-                  {/* Medium */}
-                  <div className="field">
-                    <FormLabelWithHelp
-                      htmlFor="medium"
-                      label="Medium"
-                      help="Marketing medium (e.g., cpc, email, paid_social)"
-                      required
-                    />
 
-                    <select id="medium" {...register('utm_medium')} className="form-control">
-                      <option value="">Select a medium…</option>
-                      {MEDIUMS.map((m) => (
-                        <option key={m.value} value={m.value}>
-                          {m.label}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.utm_medium && (
-                      <p className="error">{errors.utm_medium.message}</p>
+                  {/* ✅ MEDIUM + INTENT SECTION */}
+                  <div className="field flex flex-col gap-4">
+
+                    {/* ✅ MEDIUM FIELD */}
+                    <div className="flex flex-col gap-1">
+                      <FormLabelWithHelp
+                        htmlFor="utm_medium"
+                        label="Medium"
+                        help="Marketing medium (e.g., cpc, email, paid_social)"
+                        required
+                      />
+
+                      <select
+                        id="utm_medium"
+                        {...register("utm_medium", { required: true })}
+                        className="form-control border rounded p-2 bg-white dark:bg-zinc-900 dark:border-zinc-700"
+                      >
+                        <option value="">Select a medium…</option>
+
+                        {MEDIUMS.map((m) => (
+                          <option key={m.value} value={m.value}>
+                            {m.label}
+                          </option>
+                        ))}
+                      </select>
+
+                      {errors.utm_medium && (
+                        <p className="text-red-600 text-xs mt-1">{errors.utm_medium.message}</p>
+                      )}
+                    </div>
+
+                    {/* ✅ INTENT — appears only when Medium is selected */}
+                    {medium && (
+                      <div className="flex flex-col gap-1">
+                        <FormLabelWithHelp
+                          htmlFor="intent"
+                          label="Intent"
+                          help="Select the marketing intent for this medium"
+                          required
+                        />
+
+                        <select
+                          id="intent"
+                          {...register("utm_intent", { required: true })}
+                          className="form-control border rounded p-2 bg-white dark:bg-zinc-900 dark:border-zinc-700"
+                        >
+                          <option value="">Select Intent</option>
+
+                          {intentOptions?.map((intent) => (
+                            <option key={intent} value={intent}>
+                              {intent}
+                            </option>
+                          ))}
+                        </select>
+
+                        {errors.utm_intent && (
+                          <p className="text-red-600 text-xs mt-1">
+                            Intent is required once a Medium is selected.
+                          </p>
+                        )}
+                      </div>
                     )}
+
                   </div>
+
+
                 </div>
                 {/* Campaign + Effort */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -418,17 +534,11 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                       label="Sub-region (optional)"
                       help="State/province/area"
                     />
-                    {/* <select id="subregion" {...register('utm_sub_region')} className="form-control">
-                      <option value="">Select a sub region…</option>
-                      {SUBREGIONS.map((l) => (
-                        <option key={l.value} value={l.value}>
-                          {l.label}
-                        </option>
-                      ))}
-                    </select> */}
+                    
                     <select
                       id="subregion"
                       className="form-control"
+                      name="utm_sub_region"
                       value={subRegion ?? ""}
                       onChange={(e) => {
                         const val = e.target.value || null;
@@ -458,19 +568,11 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                       help="Specific country code"
                     />
 
-                    {/* <input
-                      id="country"
-                      type="text"
-                      placeholder="e.g., US, DE, AU"
-                      {...register('utm_country',
-                        {
-                          setValueAs: v => v === "" ? undefined : v
-                        }
-                      )}
-                    /> */}
+                    {/* ✅ COUNTRY */}
                     <select
-                      id="country"
-                      className="form-control"
+                      id="utm_country"
+                      className="form-control border rounded p-2 bg-white dark:bg-zinc-900 dark:border-zinc-700"
+                      name="utm_country"
                       autoComplete="off"
                       value={country ?? ""}
                       onChange={(e) => {
@@ -481,8 +583,8 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
                       <option value="">Select a country…</option>
 
                       {countryOptions.map((c) => (
-                        <option key={c} value={c}>
-                          {c}
+                        <option key={c.normalized} value={c.normalized}>
+                          {c.original}
                         </option>
                       ))}
                     </select>
@@ -784,8 +886,6 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
 
 
   );
-
 });
 
 export default UTMForm;
-
