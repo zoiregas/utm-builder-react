@@ -74,7 +74,7 @@ export const baseSchema = z.object({
   utm_launch_month: z.string().min(1, "Select launch month"),
   utm_launch_year: z.string().min(4, "Select launch year"),
 
-  // ✅ FREE FIELDS (minimal change, safe for existing tests)
+  // ✅ FREE FIELDS 
 
   utm_term: z
     .string()
@@ -111,9 +111,8 @@ export const baseSchema = z.object({
     .optional()
     .or(z.literal("")),
 
-  utm_mcc: MCC.optional().or(z.literal("")),
+  utm_mcc: z.array(MCC).optional(),
 
-  // ✅ ✅ ✅ FINAL CORRECT VERSION
   utm_branch_code: BranchCodeUnionSchema.optional(),
 });
 

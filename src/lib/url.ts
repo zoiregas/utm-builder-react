@@ -79,7 +79,12 @@ export function buildUtmUrl(values: FormValues): string {
   set('utm_product_line', values.utm_product_line);
 
   
-  set('utm_mcc', values.utm_mcc);
+// ✅ MCC is an array → join it
+if (Array.isArray(values.utm_mcc) && values.utm_mcc.length > 0) {
+  const joined = values.utm_mcc.join(',');
+  set('utm_mcc', joined);
+}
+
   set('utm_branch_code', resolveBranchCode(values.utm_branch_code));
 
   return url.toString();

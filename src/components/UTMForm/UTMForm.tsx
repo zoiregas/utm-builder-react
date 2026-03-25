@@ -6,7 +6,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { schema, type FormValues } from "../../lib/schema";
 import { buildUtmUrl } from "../../lib/url";
 import taxonomy from "../../data/taxonomy.json";
-import { MCC_VALUES } from "../../lib/enums/mcc";
+import { MCCField } from "@/components/UTMForm/MCCField";
 import { GeneratedUrlCard } from "./GeneratedUrlCard";
 import { BranchCodeField } from "@/components/UTMForm/BranchCodeField";
 import { FormLabelWithHelp } from "./FormLabelWithHelp";
@@ -14,6 +14,7 @@ import { getCountriesForSubRegion } from "@/lib/getCountriesForSubRegion";
 import { loadCountries } from "@/lib/loadCountries";
 import { intentMap } from "@/lib/intentMap";
 import type { CountryRecord } from "@/lib/loadCountries";
+import { buildOn24Url } from "@/lib/on24";
 
 
 interface CountryOption { // interface is like a form template
@@ -30,8 +31,10 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
   const [subRegion, setSubRegion] = useState<string | null>(null);
   const [country, setCountry] = useState<string | null>(null);
   const [countryOptions, setCountryOptions] = useState<CountryOption[]>([]);
+
   // -------------------------------------------------------------
   // ✅ 2. React Hook Form setup — must come BEFORE using watch()
+  // ✅ UTMForm internally creates its own useForm() instance here
   // -------------------------------------------------------------
   const methods = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -60,30 +63,39 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
       utm_promotional_code: undefined,
       utm_major: undefined,
       utm_product_line: undefined,
-      utm_mcc: undefined,
+      utm_mcc: [],   // ✅ required
       utm_branch_code: undefined,
       utm_intent: undefined,
     },
   });
 
   // Extract RHF helpers
-  const { watch, setValue } = methods;
+  const { watch, setValue, getValues } = methods;
 
   // -------------------------------------------------------------
   // ✅ 3. Intent dynamic logic
   // -------------------------------------------------------------
-  const medium = watch("utm_medium"); // correct field name
+  const medium = watch("utm_medium");
   const intentOptions = medium ? intentMap[medium] : null;
+  const source = watch("utm_source");
+  const campaign = watch("utm_campaign");
+  const isOn24Ready = source && medium && campaign;
 
+  const handleCopyOn24 = async () => {
+    const fullUrl = buildUtmUrl(getValues()); 
+    const cleaned = buildOn24Url(fullUrl); 
+    await navigator.clipboard.writeText(cleaned);
+
+  };
   // Clear intent when Medium changes
   useEffect(() => {
     setValue("utm_intent", "");
   }, [medium, setValue]);
 
-  
-useEffect(() => {
-  console.log("✅ MEDIUM VALUE RECEIVED:", medium);
-}, [medium]);
+
+  useEffect(() => {
+    console.log("✅ MEDIUM VALUE RECEIVED:", medium);
+  }, [medium]);
 
   // ✅ Load full CSV list on mount
   useEffect(() => {
@@ -142,32 +154,32 @@ useEffect(() => {
       setValue("utm_country", undefined);
       return;
     }
-// ✅ Sub-region selected → filtered list
-const originalList = await getCountriesForSubRegion(value); 
-console.log("✅ Countries loaded:", originalList);
+    // ✅ Sub-region selected → filtered list
+    const originalList = await getCountriesForSubRegion(value);
+    console.log("✅ Countries loaded:", originalList);
 
 
-// ✅ Load ALL CSV rows (normalized + original)
-const allRecords = await loadCountries(); // CountryRecord[]
+    // ✅ Load ALL CSV rows (normalized + original)
+    const allRecords = await loadCountries(); // CountryRecord[]
 
 
-// ✅ Match by ORIGINAL name, because getCountriesForSubRegion returns ORIGINALS
-const filtered: CountryOption[] = allRecords
-  .filter((r: CountryRecord) => originalList.includes(r.original))
-  .map((r: CountryRecord) => ({
-    normalized: r.normalized,
-    original: r.original,
-  })).sort((a, b) => a.original.localeCompare(b.original));
+    // ✅ Match by ORIGINAL name, because getCountriesForSubRegion returns ORIGINALS
+    const filtered: CountryOption[] = allRecords
+      .filter((r: CountryRecord) => originalList.includes(r.original))
+      .map((r: CountryRecord) => ({
+        normalized: r.normalized,
+        original: r.original,
+      })).sort((a, b) => a.original.localeCompare(b.original));
 
 
-setCountryOptions(filtered);  // ✅ correct shape
+    setCountryOptions(filtered);  // ✅ correct shape
 
 
-// ✅ If current selected country isn't valid for new list, clear it
-if (!filtered.some((c) => c.normalized === country)) {
-  setCountry(null);
-  setValue("utm_country", undefined);
-}
+    // ✅ If current selected country isn't valid for new list, clear it
+    if (!filtered.some((c) => c.normalized === country)) {
+      setCountry(null);
+      setValue("utm_country", undefined);
+    }
 
 
   }
@@ -176,6 +188,7 @@ if (!filtered.some((c) => c.normalized === country)) {
     setCountry(value);
     setValue("utm_country", value ?? undefined);
   }
+  
   // -------------------------------------------------------------
   // ✅ 5. Diagnostics (safe to keep)
   // -------------------------------------------------------------
@@ -534,7 +547,7 @@ if (!filtered.some((c) => c.normalized === country)) {
                       label="Sub-region (optional)"
                       help="State/province/area"
                     />
-                    
+
                     <select
                       id="subregion"
                       className="form-control"
@@ -783,30 +796,21 @@ if (!filtered.some((c) => c.normalized === country)) {
 
                     />
                     {errors.utm_product_line && <p className="error">{errors.utm_product_line.message}</p>}
-                  </div>
-                  {/* MCC */}
-                  <div className="field">
+                  </div></div>
+                {/* MCC */}
+                <div className="field">
 
-                    <FormLabelWithHelp
-                      htmlFor="mcc"
-                      label="MCC (optional)"
-                      help="Custom MCC codes"
-                    />
-
-                    <select id="mcc" {...register('utm_mcc',
-                      {
-                        setValueAs: v => v === "" ? undefined : v
-                      }
-                    )} className="form-control">
-                      <option value="">Select MCC…</option>
-                      {MCC_VALUES.map((code) => (
-                        <option key={code} value={code}>
-                          {code}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  <FormLabelWithHelp
+                    label="MCC"
+                    htmlFor="mcc"
+                    help="Select one or more MCC codes. For EU, choose 'not-set'."
+                    required
+                  />
+                  <MCCField />
                 </div>
+
+              </div>
+              <div className="card-body">
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* ✅ Branch Code Type */}
@@ -826,8 +830,8 @@ if (!filtered.some((c) => c.normalized === country)) {
 
                   </div>
                 </div>
-
               </div>
+
             </section>
             {/* Actions */}
 
@@ -839,7 +843,16 @@ if (!filtered.some((c) => c.normalized === country)) {
               >
                 Copy URL
               </button>
-
+              <button
+                type="button"
+                disabled={!isOn24Ready}
+                onClick={handleCopyOn24}
+                className={`px-4 py-2 rounded text-white ${isOn24Ready ? "bg-blue-600 hover:bg-blue-700" : "bg-gray-300"
+                  }`}
+              >
+                Copy ON24 Webinar Link
+              </button>
+              ``
               {methods.formState.isDirty && (
                 <button type="button" onClick={onReset} className="secondary">
                   Reset
@@ -878,9 +891,9 @@ if (!filtered.some((c) => c.normalized === country)) {
             </div>
           </aside>
         </div> {/* CLOSE .grid */}
-      </FormProvider>
+      </FormProvider >
 
-    </div>
+    </div >
 
 
 

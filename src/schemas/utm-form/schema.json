@@ -116,7 +116,7 @@
       },
 
       "utm_mcc": {
-        "type": ["string", "null"],
+        "type": ["string[]", "null"],
         "description": "Optional MCC code from MCC_VALUES enumeration."
       },
 

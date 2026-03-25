@@ -1,4 +1,5 @@
 // Minimal but realistic sample; include rows from multiple regions
+// tests/__mocks__/countries.csv.ts
 export const mockCsv = `
 normalized,original,sub_region
 andorra,Andorra,europe
