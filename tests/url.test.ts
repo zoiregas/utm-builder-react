@@ -5,7 +5,6 @@ import { schema } from "@/lib/schema";
 
 // ✅ Zod test helpers (V3-safe)
 import {
-  expectSuccess,
   expectFailure,
   expectErrorMessage,
 } from "./test-utils/zod";
@@ -58,7 +57,7 @@ it("decodes &amp;amp;amp; in baseUrl to prevent amp;key params", () => {
     utm_promotional_code: "",
     utm_major: "",
     utm_product_line: "",
-    utm_mcc: "",
+    utm_mcc: [],
     utm_branch_code: NONE,
   });
 
@@ -89,7 +88,7 @@ it("preserves existing query and appends UTM params", () => {
     utm_promotional_code: "",
     utm_major: "",
     utm_product_line: "",
-    utm_mcc: "",
+    utm_mcc: [],
     utm_branch_code: NONE,
   });
 
@@ -119,7 +118,7 @@ it("appends utm params when baseUrl already has '?'", () => {
     utm_promotional_code: "",
     utm_major: "",
     utm_product_line: "",
-    utm_mcc: "",
+    utm_mcc: [],
     utm_branch_code: NONE,
   });
 
@@ -157,7 +156,7 @@ describe("buildUtmUrl – casing behavior", () => {
       utm_promotional_code: "SAVE20",
       utm_major: "MAJORX",
       utm_product_line: "LINEABC",
-      utm_mcc: "IIB",
+      utm_mcc: [],
 
       utm_branch_code: {
         mode: "number",
@@ -197,7 +196,7 @@ describe("buildUtmUrl – casing behavior", () => {
       utm_promotional_code: "",
       utm_major: "",
       utm_product_line: "",
-      utm_mcc: "",
+      utm_mcc: [],
       utm_branch_code: NONE,
     });
 

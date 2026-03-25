@@ -213,7 +213,6 @@ const UTMForm = forwardRef<UTMFormHandle>(function UTMForm(_props, ref) {
   // ✅ 6. Taxonomy JSON
   // -------------------------------------------------------------
   const {
-    sources: SOURCES,
     ["effort-type"]: EFFORT,
     mediums: MEDIUMS,
     sub_region: SUBREGIONS,
