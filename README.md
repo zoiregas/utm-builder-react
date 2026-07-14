@@ -1,8 +1,3 @@
-Absolutely — here is the **final README.md**, cleanly formatted *specifically for Markdown*, with no emoji sections, no UI fluff, no indenting issues, and fully GitHub‑compatible.
-
-You can paste this **exactly as-is** into `README.md`.
-
-***
 
 # UTM Builder (React + Vite + TypeScript)
 
