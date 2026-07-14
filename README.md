@@ -69,6 +69,14 @@ The app uses schema validation, structured taxonomy, and predictable casing rule
     utm_mcc
     utm_branch_code
 
+### ON24 Required 
+    
+    utm_source (required)
+    utm_medium (required)
+    utm_campaign (required)
+    utm_term (required)
+    utm_content (required)
+        
 ***
 
 ## URL Construction Rules
